@@ -1,0 +1,4 @@
+node_modules/
+tmp/
+samples/original/*.pdf
+!samples/original/.gitkeep

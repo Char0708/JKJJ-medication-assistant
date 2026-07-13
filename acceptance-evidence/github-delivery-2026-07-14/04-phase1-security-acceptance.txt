@@ -1,0 +1,34 @@
+
+> jkjj-medication-assistant-backend@0.1.0 test:acceptance
+> npm run db:init && node --test --test-concurrency=1 test/phase1.acceptance.integration.test.js
+
+
+> jkjj-medication-assistant-backend@0.1.0 db:init
+> npm run migrate && npm run seed
+
+
+> jkjj-medication-assistant-backend@0.1.0 migrate
+> node scripts/migrate.js
+
+
+> jkjj-medication-assistant-backend@0.1.0 seed
+> node scripts/seed.js
+
+seeded jkjj_medication_assistant with fictional data at 2026-07-14T03:07:38.278+08:00
+✔ trusted server identity enforces self, family and unauthorized boundaries (76.9593ms)
+✔ invalid snooze options and reused idempotency keys cannot mutate reminder facts (87.5329ms)
+✔ high-risk dose confirmation is mandatory and explicit confirmation succeeds (24.3541ms)
+✔ family actions are labelled using the subject owner rather than a fixed demo user (122.1808ms)
+✔ outbox enqueue is deduplicated and failure retry stops at the configured maximum (92.7245ms)
+✔ pause, withdrawal, stop and change preserve hospital facts while cancelling future work (54.6954ms)
+✔ admin overview exposes simulated sync, reminder, message, exception and migration evidence (8.3024ms)
+✔ request and domain audits record actor, subject, outcome and hashed resources without injected secrets (15.7463ms)
+✔ authorization revocation immediately blocks reads, mutations, records and caregiver messages (59.5551ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1150.2481

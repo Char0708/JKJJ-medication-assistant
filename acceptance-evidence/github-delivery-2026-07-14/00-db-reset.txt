@@ -1,0 +1,13 @@
+
+> jkjj-medication-assistant-backend@0.1.0 db:init
+> npm run migrate && npm run seed
+
+
+> jkjj-medication-assistant-backend@0.1.0 migrate
+> node scripts/migrate.js
+
+
+> jkjj-medication-assistant-backend@0.1.0 seed
+> node scripts/seed.js
+
+seeded jkjj_medication_assistant with fictional data at 2026-07-14T03:07:31.172+08:00

@@ -1,0 +1,39 @@
+{
+  "name": "jkjj-medication-assistant-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "migrate": "node scripts/migrate.js",
+    "seed": "node scripts/seed.js",
+    "db:init": "npm run migrate && npm run seed",
+    "worker:once": "node scripts/worker-once.js",
+    "test": "npm run test:unit && npm run test:safety && npm run test:integration && npm run test:acceptance && npm run test:requirements && npm run test:supplemental && npm run test:openapi",
+    "test:unit": "node --test test/state-machine.test.js",
+    "test:safety": "node --test test/safety-rules.test.js test/security-logging.test.js",
+    "test:integration": "npm run db:init && node --test --test-concurrency=1 test/api.integration.test.js",
+    "test:acceptance": "npm run db:init && node --test --test-concurrency=1 test/phase1.acceptance.integration.test.js",
+    "test:requirements": "npm run db:init && node --test --test-concurrency=1 test/requirements.acceptance.test.js",
+    "test:supplemental": "npm run db:init && node --test --test-concurrency=1 test/supplemental.acceptance.test.js",
+    "validate:openapi": "node scripts/validate-openapi.mjs",
+    "test:openapi": "npm run validate:openapi && npm run db:init && node --test --test-concurrency=1 test/openapi.contract.test.js",
+    "scan:sensitive-logs": "node scripts/sensitive-log-scan.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.5.2",
+    "helmet": "^8.3.0",
+    "luxon": "^3.7.2",
+    "mysql2": "^3.22.6",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "supertest": "^7.2.2"
+  }
+}

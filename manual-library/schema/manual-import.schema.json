@@ -1,0 +1,319 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jkjj.local/schemas/medication-manual-import-1.0.0.json",
+  "title": "健康九江用药助手官方说明书导入合同",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "manualId",
+    "product",
+    "source",
+    "document",
+    "version",
+    "sections",
+    "processing",
+    "eligibility",
+    "review"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "manualId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,99}$"
+    },
+    "product": { "$ref": "#/$defs/product" },
+    "source": { "$ref": "#/$defs/source" },
+    "document": { "$ref": "#/$defs/document" },
+    "version": { "$ref": "#/$defs/version" },
+    "sections": { "$ref": "#/$defs/sections" },
+    "processing": { "$ref": "#/$defs/processing" },
+    "eligibility": { "$ref": "#/$defs/eligibility" },
+    "review": { "$ref": "#/$defs/review" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "processing": {
+            "type": "object",
+            "properties": { "presentationStatus": { "const": "structured" } },
+            "required": ["presentationStatus"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sections": {
+            "type": "object",
+            "required": ["functionalIndications", "dosage", "storage"]
+          },
+          "processing": {
+            "type": "object",
+            "properties": {
+              "identityMatch": { "enum": ["matched", "matched-with-source-metadata"] },
+              "overallConfidence": { "type": "number", "minimum": 0.85 }
+            }
+          },
+          "review": {
+            "type": "object",
+            "properties": { "result": { "const": "approved" } }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "drugName",
+        "genericName",
+        "approvalNumber",
+        "dosageForm",
+        "specification",
+        "manufacturer"
+      ],
+      "properties": {
+        "drugName": { "$ref": "#/$defs/nonEmptyString" },
+        "genericName": { "$ref": "#/$defs/nonEmptyString" },
+        "brandName": { "type": ["string", "null"] },
+        "approvalNumber": {
+          "type": "string",
+          "pattern": "^国药准字[HZS][CJ]?\\d{8}$"
+        },
+        "dosageForm": { "$ref": "#/$defs/nonEmptyString" },
+        "specification": { "$ref": "#/$defs/nonEmptyString" },
+        "marketingAuthorizationHolder": { "type": ["string", "null"] },
+        "manufacturer": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authority",
+        "pageUrl",
+        "pdfUrl",
+        "retrievedAt",
+        "downloadFileName",
+        "accessMethod",
+        "usageScope",
+        "licenseStatus"
+      ],
+      "properties": {
+        "authority": { "const": "CDE" },
+        "pageUrl": { "type": "string", "format": "uri" },
+        "pdfUrl": { "type": ["string", "null"], "format": "uri" },
+        "sourceRecordId": { "type": ["string", "null"] },
+        "retrievedAt": { "type": "string", "format": "date-time" },
+        "downloadFileName": { "$ref": "#/$defs/nonEmptyString" },
+        "accessMethod": {
+          "enum": ["manual-browser-download", "user-provided-official-download"]
+        },
+        "usageScope": { "const": "internal-pilot-only" },
+        "licenseStatus": { "enum": ["pending", "confirmed", "restricted"] }
+      }
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "originalFile",
+        "sha256",
+        "mimeType",
+        "byteSize",
+        "pageCount"
+      ],
+      "properties": {
+        "originalFile": { "type": "string", "minLength": 5 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "mimeType": { "const": "application/pdf" },
+        "byteSize": { "type": "integer", "minimum": 1 },
+        "pageCount": { "type": "integer", "minimum": 1 },
+        "pdfMetadata": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["creationDateRaw", "modificationDateRaw", "producer", "creator", "fingerprint"],
+          "properties": {
+            "creationDateRaw": { "type": ["string", "null"] },
+            "modificationDateRaw": { "type": ["string", "null"] },
+            "producer": { "type": ["string", "null"] },
+            "creator": { "type": ["string", "null"] },
+            "fingerprint": { "type": ["string", "null"] }
+          }
+        }
+      }
+    },
+    "version": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["manualVersionId", "versionLabel", "isCurrentAtRetrieval"],
+      "properties": {
+        "manualVersionId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{5,159}$"
+        },
+        "versionLabel": { "$ref": "#/$defs/nonEmptyString" },
+        "officialApprovedAt": { "type": ["string", "null"], "format": "date" },
+        "officialRevisedAt": {
+          "type": "array",
+          "items": { "type": "string", "format": "date" },
+          "uniqueItems": true
+        },
+        "effectiveAt": { "type": ["string", "null"], "format": "date" },
+        "supersedesVersionId": { "type": ["string", "null"] },
+        "isCurrentAtRetrieval": { "type": ["boolean", "null"] }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "heading",
+        "text",
+        "pageStart",
+        "pageEnd",
+        "extractionMethod",
+        "confidence",
+        "reviewStatus"
+      ],
+      "properties": {
+        "heading": { "$ref": "#/$defs/nonEmptyString" },
+        "text": { "$ref": "#/$defs/nonEmptyString" },
+        "pageStart": { "type": "integer", "minimum": 1 },
+        "pageEnd": { "type": "integer", "minimum": 1 },
+        "extractionMethod": { "enum": ["native-text", "ocr", "manual"] },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "reviewStatus": { "enum": ["pending", "verified", "rejected"] }
+      }
+    },
+    "sections": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "genericName": { "$ref": "#/$defs/section" },
+        "brandName": { "$ref": "#/$defs/section" },
+        "ingredients": { "$ref": "#/$defs/section" },
+        "description": { "$ref": "#/$defs/section" },
+        "functionalIndications": { "$ref": "#/$defs/section" },
+        "specification": { "$ref": "#/$defs/section" },
+        "dosage": { "$ref": "#/$defs/section" },
+        "adverseReactions": { "$ref": "#/$defs/section" },
+        "contraindications": { "$ref": "#/$defs/section" },
+        "precautions": { "$ref": "#/$defs/section" },
+        "pregnancyLactation": { "$ref": "#/$defs/section" },
+        "pediatric": { "$ref": "#/$defs/section" },
+        "geriatric": { "$ref": "#/$defs/section" },
+        "interactions": { "$ref": "#/$defs/section" },
+        "overdose": { "$ref": "#/$defs/section" },
+        "clinicalTrials": { "$ref": "#/$defs/section" },
+        "pharmacologyToxicology": { "$ref": "#/$defs/section" },
+        "pharmacokinetics": { "$ref": "#/$defs/section" },
+        "storage": { "$ref": "#/$defs/section" },
+        "packaging": { "$ref": "#/$defs/section" },
+        "shelfLife": { "$ref": "#/$defs/section" },
+        "standard": { "$ref": "#/$defs/section" },
+        "approvalNumber": { "$ref": "#/$defs/section" },
+        "marketingAuthorizationHolder": { "$ref": "#/$defs/section" },
+        "manufacturer": { "$ref": "#/$defs/section" }
+      }
+    },
+    "processing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceFormat",
+        "parseStatus",
+        "presentationStatus",
+        "identityMatch",
+        "overallConfidence",
+        "issues"
+      ],
+      "properties": {
+        "sourceFormat": { "enum": ["native-text", "scanned", "mixed", "unreadable"] },
+        "parseStatus": {
+          "enum": ["pending", "native-text-extracted", "ocr-candidate", "partial", "manual-only", "rejected"]
+        },
+        "presentationStatus": { "enum": ["structured", "pdf-only", "hidden"] },
+        "identityMatch": { "enum": ["matched", "matched-with-source-metadata", "mismatch", "unknown"] },
+        "parserName": { "type": ["string", "null"] },
+        "parserVersion": { "type": ["string", "null"] },
+        "overallConfidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "issues": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/nonEmptyString" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "eligibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vaccine",
+        "injectable",
+        "hospitalAdministrationOnly",
+        "prescriptionOnly",
+        "selfMedicationSearch",
+        "fixedReminder",
+        "reasons"
+      ],
+      "properties": {
+        "vaccine": { "type": "boolean" },
+        "injectable": { "type": "boolean" },
+        "hospitalAdministrationOnly": { "type": "boolean" },
+        "prescriptionOnly": { "type": "boolean" },
+        "selfMedicationSearch": { "enum": ["allowed", "allowed-with-warning", "hidden"] },
+        "fixedReminder": { "enum": ["eligible-with-complete-order", "not-eligible", "not-applicable"] },
+        "reasons": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/nonEmptyString" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "result",
+        "identityFieldsVerified",
+        "pdfOpened",
+        "pageCountVerified",
+        "sectionChecks",
+        "notes"
+      ],
+      "properties": {
+        "status": { "enum": ["pending", "in-review", "completed"] },
+        "result": { "enum": ["pending", "approved", "rejected"] },
+        "reviewedAt": { "type": ["string", "null"], "format": "date-time" },
+        "reviewerRole": { "type": ["string", "null"] },
+        "identityFieldsVerified": { "type": "boolean" },
+        "pdfOpened": { "type": "boolean" },
+        "pageCountVerified": { "type": "boolean" },
+        "sectionChecks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["section", "page", "result"],
+            "properties": {
+              "section": { "$ref": "#/$defs/nonEmptyString" },
+              "page": { "type": "integer", "minimum": 1 },
+              "result": { "enum": ["matched", "mismatch", "not-present"] },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

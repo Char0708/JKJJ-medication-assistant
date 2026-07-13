@@ -1,0 +1,42 @@
+
+> jkjj-medication-assistant-backend@0.1.0 test:integration
+> npm run db:init && node --test --test-concurrency=1 test/api.integration.test.js
+
+
+> jkjj-medication-assistant-backend@0.1.0 db:init
+> npm run migrate && npm run seed
+
+
+> jkjj-medication-assistant-backend@0.1.0 migrate
+> node scripts/migrate.js
+
+
+> jkjj-medication-assistant-backend@0.1.0 seed
+> node scripts/seed.js
+
+seeded jkjj_medication_assistant with fictional data at 2026-07-14T01:00:34.398+08:00
+✔ service people and family permissions come from the server (59.2648ms)
+✔ current medication query exposes missing, as-needed, withdrawn and stopped states (6.036ms)
+✔ incomplete orders and as-needed drugs cannot create fixed reminder plans (19.7193ms)
+✔ high-risk hospital plans require explicit dose confirmation (5.191ms)
+✔ hospital reminder update is optimistic and idempotent (27.8972ms)
+✔ hospital reminder plan can pause, resume and stop without changing the prescription (41.1334ms)
+✔ personal reminder create, edit, pause, resume and delete persist as user statements (57.2022ms)
+✔ simultaneous requests with one idempotency key create only one personal reminder (14.0532ms)
+✔ authorized family member can create and record, unauthorized actor is denied (76.281ms)
+✔ same-day reminders are ordered and a taken action is durable and idempotent (36.4391ms)
+✔ snooze that approaches the next schedule is blocked (41.5109ms)
+✔ 7-day and 30-day API statistics equal persisted instance/action counts (16.7506ms)
+✔ drug reference input validation cannot change reminder data (14.8765ms)
+✔ outbox failure stops after the configured maximum and never duplicates attempts (61.7018ms)
+✔ subject message status and read-only admin outbox/audit endpoints are queryable (9.196ms)
+✔ prescription change requires reconfirmation and cancels future instances (8.702ms)
+✔ authorization revocation immediately blocks access and cancels caregiver messages (11.0963ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1187.5599

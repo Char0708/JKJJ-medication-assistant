@@ -1,0 +1,1 @@
+CHECK PASS: health=mysql, servicePeople=3, todayInstances=5, simulatedAdmin=true, resident/admin HTTP 200.

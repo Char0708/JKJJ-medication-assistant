@@ -1,0 +1,33 @@
+# Dependencies and local tool environments
+**/node_modules/
+**/.venv/
+
+# Local environment files and credentials
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+
+# Runtime state, local databases, logs and test output
+backend/.local/
+tmp/
+**/coverage/
+**/*.log
+**/*.pid
+**/*.pid.lock
+
+# Reproducible build output
+prototype/dist/
+miniapp/dist/
+
+# Third-party/raw reference material that is not part of the redistributable source package
+CnOpenData化学药品目录集及药品说明书数据/
+manual-library/samples/original/*.pdf
+prototype/public/manuals/*.pdf
+
+# Editors and operating-system metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

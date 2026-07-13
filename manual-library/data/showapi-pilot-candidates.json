@@ -1,0 +1,16 @@
+{
+  "corpusVersion": "2026-07-13-v1",
+  "excludedFromPilot": ["注射液", "注射剂", "疫苗"],
+  "candidates": [
+    { "rank": 1, "queryName": "苯磺酸氨氯地平片", "expectedDosageForm": "片剂", "expectedPrescriptionOnly": true, "representativeReason": "常见慢病口服片剂，验证长期用药、简短规格及处方药提示。" },
+    { "rank": 2, "queryName": "盐酸二甲双胍缓释片", "expectedDosageForm": "缓释片", "expectedPrescriptionOnly": true, "representativeReason": "常见慢病缓释剂型，验证缓释名称、用法用量及版本差异。" },
+    { "rank": 3, "queryName": "阿莫西林胶囊", "expectedDosageForm": "胶囊剂", "expectedPrescriptionOnly": true, "representativeReason": "青霉素类口服抗菌药，验证过敏相关章节；不得据说明书自行选药。" },
+    { "rank": 4, "queryName": "头孢克肟颗粒", "expectedDosageForm": "颗粒剂", "expectedPrescriptionOnly": true, "representativeReason": "头孢类颗粒剂，覆盖儿童相关章节和非片剂规格。" },
+    { "rank": 5, "queryName": "布洛芬混悬液", "expectedDosageForm": "口服混悬剂", "expectedPrescriptionOnly": false, "representativeReason": "常见口服液体剂型，覆盖儿童与成人用法差异和贮藏条件。" },
+    { "rank": 6, "queryName": "对乙酰氨基酚片", "expectedDosageForm": "片剂", "expectedPrescriptionOnly": false, "representativeReason": "常见解热镇痛片剂，验证非处方药说明书摘要。" },
+    { "rank": 7, "queryName": "布地奈德粉雾剂", "expectedDosageForm": "粉雾剂", "expectedPrescriptionOnly": true, "representativeReason": "ShowAPI 收录名称为布地奈德粉雾剂；覆盖居家非口服吸入剂型和复杂给药方式。" },
+    { "rank": 8, "queryName": "左氧氟沙星滴眼液", "expectedDosageForm": "滴眼剂", "expectedPrescriptionOnly": true, "representativeReason": "眼用局部制剂，验证滴用剂量、局部用药和贮藏字段。" },
+    { "rank": 9, "queryName": "莫匹罗星软膏", "expectedDosageForm": "软膏剂", "expectedPrescriptionOnly": true, "representativeReason": "常见外用半固体制剂，验证外用剂型和包装规格。" },
+    { "rank": 10, "queryName": "复方感冒灵片", "expectedDosageForm": "片剂", "expectedPrescriptionOnly": false, "representativeReason": "中成药复方口服制剂，验证功能主治和中药字段差异。" }
+  ]
+}

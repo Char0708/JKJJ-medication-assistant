@@ -1,0 +1,42 @@
+
+> jkjj-medication-assistant-prototype@0.1.0 test
+> npm run test:showapi && npm run test:frontend
+
+
+> jkjj-medication-assistant-prototype@0.1.0 test:showapi
+> node --test server/showapiDrugApi.test.js
+
+✔ maps ShowAPI fields and only links an exact known official PDF match (1.4175ms)
+✔ requires HTTPS for the upstream endpoint (0.8999ms)
+✔ searches directly by name without a classification or approval number (22.5345ms)
+✔ rejects missing local configuration before calling upstream (0.1953ms)
+✔ loads an uncached detail through endpoint 1468-3 with searchType 4 (0.6632ms)
+✔ rejects upstream business errors instead of returning an empty success (0.4549ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 110.7758
+
+> jkjj-medication-assistant-prototype@0.1.0 test:frontend
+> node --test src/frontend-contract.test.js src/services/medicationApiAdapter.test.js src/services/upstream-degradation.test.js
+
+✔ resident runtime imports only the local API adapter and does not persist business state in browser memory storage (0.948ms)
+✔ resident page has explicit loading failure, timeout, empty, authorization and upstream degradation states (0.1834ms)
+✔ resident page keeps hospital facts, user statements and simulated safety content visibly separate (0.1728ms)
+✔ local API request uses demo identity and returns JSON data (20.4316ms)
+✔ local API request aborts on timeout and exposes a safe page error (12.3835ms)
+✔ local API request preserves safe server error codes without exposing unknown response bodies (0.8437ms)
+✔ ShowAPI network failure returns an explicit upstream error instead of fabricated content (1.3448ms)
+✔ missing supplier fields remain explicitly missing and are not combined with another record (0.3896ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114.6025

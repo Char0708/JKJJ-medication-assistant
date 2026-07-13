@@ -1,0 +1,6 @@
+
+> jkjj-medication-assistant-miniapp@1.0.0 build:mp-weixin
+> node scripts/build-native-shell.cjs && node scripts/verify-mp-output.cjs
+
+[build-native-shell] built native WeChat web-view shell for http://127.0.0.1:3000/?container=wechat-miniprogram
+[verify-mp-output] verified miniapp/dist/build/mp-weixin

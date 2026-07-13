@@ -1,0 +1,2 @@
+Local MySQL started on 127.0.0.1:3307.
+Phase 1 running: resident http://127.0.0.1:3000/ ; demo admin http://127.0.0.1:3000/admin/ ; timezone Asia/Shanghai.

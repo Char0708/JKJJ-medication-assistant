@@ -1,0 +1,40 @@
+
+> jkjj-medication-assistant-backend@0.1.0 test:requirements
+> npm run db:init && node --test --test-concurrency=1 test/requirements.acceptance.test.js
+
+
+> jkjj-medication-assistant-backend@0.1.0 db:init
+> npm run migrate && npm run seed
+
+
+> jkjj-medication-assistant-backend@0.1.0 migrate
+> node scripts/migrate.js
+
+
+> jkjj-medication-assistant-backend@0.1.0 seed
+> node scripts/seed.js
+
+seeded jkjj_medication_assistant with fictional data at 2026-07-14T03:07:41.901+08:00
+✔ A01 hospital medication exposes source, times, update, original order and manual reference (51.0196ms)
+✔ A02 current, missing, as-needed, withdrawn and stopped facts retain distinct status semantics (11.3489ms)
+✔ A03 complete orders activate only after confirmation while incomplete orders are blocked (42.0873ms)
+✔ A04 reminder action persists and feeds both 7-day and 30-day records (73.8519ms)
+✔ A05 snooze exposes exactly five options and enforces the 30-minute next-plan safety window (52.5573ms)
+✔ A06 authorized family can view, manage and record with the actual operator label (78.9988ms)
+✔ A08 drug reference querying is read-only, third-party labelled and cannot derive reminders (16.8825ms)
+✔ A09 simulated duplicate, interaction, allergy and special-population warnings are visibly non-clinical (0.1913ms)
+✔ A10 as-needed, dynamic-dose and hospital-only orders do not create fixed plans; high risk remains explicit (6.1726ms)
+✔ A11 emergency, professional medication and data/page problems use different guidance (0.3406ms)
+✔ A12 minimum admin reads sync, reminders, messages, audits and exceptions without a prescription edit UI (45.9196ms)
+✔ A13 AI, online pharmacist, full feedback workflow and bulk crawler remain outside API scope (0.2265ms)
+✔ A14 identity, family, prescription, face and message capabilities remain replaceable demo adapters (0.1124ms)
+✔ A15 clean local closure has migrations, deterministic seed, environment template, startup script and health check (3.7841ms)
+✔ A07 authorization revocation immediately blocks access/messages and archives caregiver-created plans (18.2172ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1026.8866

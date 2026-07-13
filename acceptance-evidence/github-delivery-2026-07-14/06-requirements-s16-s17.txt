@@ -1,0 +1,27 @@
+
+> jkjj-medication-assistant-backend@0.1.0 test:supplemental
+> npm run db:init && node --test --test-concurrency=1 test/supplemental.acceptance.test.js
+
+
+> jkjj-medication-assistant-backend@0.1.0 db:init
+> npm run migrate && npm run seed
+
+
+> jkjj-medication-assistant-backend@0.1.0 migrate
+> node scripts/migrate.js
+
+
+> jkjj-medication-assistant-backend@0.1.0 seed
+> node scripts/seed.js
+
+seeded jkjj_medication_assistant with fictional data at 2026-07-14T03:07:45.378+08:00
+✔ S16 personal reminders remain user statements through create, list, today, edit, pause, resume and delete (187.8969ms)
+✔ S17 resident manual summary shows three fields and more details from one third-party record without official-version claims (3.8646ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 795.6299

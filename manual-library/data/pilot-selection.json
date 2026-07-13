@@ -1,0 +1,96 @@
+{
+  "selectionVersion": "2026-07-12-v1",
+  "targetCount": 10,
+  "sourcePolicy": "Only include a product after a normal browser confirms a CDE record and an official PDF. Replace unavailable products within the same category; never use a third-party or AI to fill source content.",
+  "excludedFromPilot": ["注射液", "注射剂", "疫苗"],
+  "candidates": [
+    {
+      "rank": 1,
+      "targetGenericName": "苯磺酸氨氯地平片",
+      "representativeReason": "常见慢病口服片剂，验证长期用药、简短规格及处方药提示。",
+      "targetDosageForm": "片剂",
+      "prescriptionOnlyExpected": true,
+      "sourceStatus": "pending-manual-cde-confirmation"
+    },
+    {
+      "rank": 2,
+      "targetGenericName": "盐酸二甲双胍缓释片",
+      "representativeReason": "常见慢病缓释剂型，验证缓释名称、用法用量及版本差异。",
+      "targetDosageForm": "缓释片",
+      "prescriptionOnlyExpected": true,
+      "sourceStatus": "pending-manual-cde-confirmation"
+    },
+    {
+      "rank": 3,
+      "targetGenericName": "阿莫西林胶囊",
+      "representativeReason": "青霉素类口服抗菌药，验证过敏相关章节和疗程类文本；不得据说明书自行选药。",
+      "targetDosageForm": "胶囊剂",
+      "prescriptionOnlyExpected": true,
+      "sourceStatus": "validated-2026-07-12",
+      "pilotSequence": 1,
+      "selectedProduct": {
+        "approvalNumber": "国药准字H13020726",
+        "specification": "0.25g（按C16H19N3O5S计0.25g）",
+        "manufacturer": "华北制药股份有限公司",
+        "sourceRecordId": "5c6cc57c06517162803a6f67ddcb956c",
+        "sha256": "5811daad26aabefd2b34892ce52e8ca3cd6c3414ac8651b7a2fa348997ff6371"
+      }
+    },
+    {
+      "rank": 4,
+      "targetGenericName": "头孢克肟颗粒",
+      "representativeReason": "头孢类颗粒剂，覆盖抗菌药、儿童相关章节和非片剂规格。",
+      "targetDosageForm": "颗粒剂",
+      "prescriptionOnlyExpected": true,
+      "sourceStatus": "pending-manual-cde-confirmation"
+    },
+    {
+      "rank": 5,
+      "targetGenericName": "布洛芬混悬液",
+      "representativeReason": "常见口服液体剂型，覆盖儿童/成人用法差异和贮藏条件。",
+      "targetDosageForm": "口服混悬剂",
+      "prescriptionOnlyExpected": false,
+      "sourceStatus": "pending-manual-cde-confirmation"
+    },
+    {
+      "rank": 6,
+      "targetGenericName": "对乙酰氨基酚片",
+      "representativeReason": "常见解热镇痛口服片剂，验证非处方药说明书和简短摘要。",
+      "targetDosageForm": "片剂",
+      "prescriptionOnlyExpected": false,
+      "sourceStatus": "pending-manual-cde-confirmation"
+    },
+    {
+      "rank": 7,
+      "targetGenericName": "布地奈德吸入粉雾剂",
+      "representativeReason": "非口服居家吸入剂型，验证给药方式复杂但仍非注射的说明书。",
+      "targetDosageForm": "吸入粉雾剂",
+      "prescriptionOnlyExpected": true,
+      "sourceStatus": "pending-manual-cde-confirmation"
+    },
+    {
+      "rank": 8,
+      "targetGenericName": "左氧氟沙星滴眼液",
+      "representativeReason": "眼用局部制剂，验证滴用剂量、局部用药和贮藏字段。",
+      "targetDosageForm": "滴眼剂",
+      "prescriptionOnlyExpected": true,
+      "sourceStatus": "pending-manual-cde-confirmation"
+    },
+    {
+      "rank": 9,
+      "targetGenericName": "莫匹罗星软膏",
+      "representativeReason": "常见外用半固体制剂，验证外用剂型和包装规格。",
+      "targetDosageForm": "软膏剂",
+      "prescriptionOnlyExpected": true,
+      "sourceStatus": "pending-manual-cde-confirmation"
+    },
+    {
+      "rank": 10,
+      "targetGenericName": "复方感冒灵片",
+      "representativeReason": "中成药复方口服制剂，验证“功能主治”标题、复方成分和中药说明书章节差异。",
+      "targetDosageForm": "片剂",
+      "prescriptionOnlyExpected": false,
+      "sourceStatus": "pending-manual-cde-confirmation"
+    }
+  ]
+}

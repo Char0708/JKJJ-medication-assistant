@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jkjj.local/schemas/showapi-pilot.schema.json",
+  "title": "用药助手 ShowAPI 十药验收语料合同",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "generatedAt", "source", "selectionPolicy", "samples"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "productId", "searchEndpoint", "detailEndpoint", "usageScope", "licenseStatus"],
+      "properties": {
+        "provider": { "const": "ShowAPI/万维易源" },
+        "productId": { "const": "1468" },
+        "searchEndpoint": { "const": "https://route.showapi.com/1468-4" },
+        "detailEndpoint": { "const": "https://route.showapi.com/1468-3" },
+        "usageScope": { "const": "internal-pilot-and-contract-regression" },
+        "licenseStatus": { "enum": ["pending-production-confirmation", "confirmed"] }
+      }
+    },
+    "selectionPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runtimeAutoSelect", "representativeRecordPurpose", "excludedFromPilot"],
+      "properties": {
+        "runtimeAutoSelect": { "const": false },
+        "representativeRecordPurpose": { "const": "contract-regression-only" },
+        "excludedFromPilot": {
+          "type": "array",
+          "minItems": 3,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "samples": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": { "$ref": "#/$defs/sample" }
+    }
+  },
+  "$defs": {
+    "sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rank", "queryName", "representativeReason", "expectedDosageForm", "expectedPrescriptionOnly", "capture", "representativeRecord", "quality", "eligibility"],
+      "properties": {
+        "rank": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "queryName": { "type": "string", "minLength": 2 },
+        "representativeReason": { "type": "string", "minLength": 10 },
+        "expectedDosageForm": { "type": "string", "minLength": 2 },
+        "expectedPrescriptionOnly": { "type": "boolean" },
+        "capture": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["retrievedAt", "rawResponseFile", "sha256", "resultCount", "page", "maxResult", "feeCount"],
+          "properties": {
+            "retrievedAt": { "type": "string", "format": "date-time" },
+            "rawResponseFile": { "type": "string", "pattern": "^api-samples/raw/[a-z0-9-]+\\.json$" },
+            "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "resultCount": { "type": "integer", "minimum": 1 },
+            "page": { "const": 1 },
+            "maxResult": { "const": 10 },
+            "feeCount": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "representativeRecord": { "$ref": "#/$defs/record" },
+        "quality": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["identityComplete", "requiredSectionsPresent", "versionStatus", "reviewStatus", "issues"],
+          "properties": {
+            "identityComplete": { "const": true },
+            "requiredSectionsPresent": { "const": true },
+            "versionStatus": { "const": "supplier-not-provided" },
+            "reviewStatus": { "const": "representative-captured-for-contract" },
+            "issues": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "eligibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["vaccine", "injectable", "hospitalAdministrationOnly", "prescriptionOnly", "selfMedicationSearch", "fixedReminder", "reasons"],
+          "properties": {
+            "vaccine": { "type": "boolean" },
+            "injectable": { "type": "boolean" },
+            "hospitalAdministrationOnly": { "type": "boolean" },
+            "prescriptionOnly": { "type": ["boolean", "null"] },
+            "selfMedicationSearch": { "enum": ["allowed", "allowed-with-warning", "hidden"] },
+            "fixedReminder": { "const": "not-derived-from-drug-reference" },
+            "reasons": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["drugId", "drugName", "genericName", "approvalNumber", "specification", "manufacturer", "dosageForm", "functionalIndications", "dosage", "storage"],
+      "properties": {
+        "drugId": { "type": "string", "pattern": "^[a-f0-9]{24}$" },
+        "drugName": { "type": "string", "minLength": 1 },
+        "genericName": { "type": "string", "minLength": 1 },
+        "approvalNumber": { "type": "string", "minLength": 1 },
+        "specification": { "type": "string", "minLength": 1 },
+        "manufacturer": { "type": "string", "minLength": 1 },
+        "dosageForm": { "type": "string", "minLength": 1 },
+        "functionalIndications": { "type": "string", "minLength": 1 },
+        "dosage": { "type": "string", "minLength": 1 },
+        "storage": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

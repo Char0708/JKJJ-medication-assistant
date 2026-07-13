@@ -1,0 +1,103 @@
+{
+  "notice": "全部身份、机构、处方、药品计划和消息均为虚构或脱敏示例，不含真实凭据。",
+  "examples": [
+    {
+      "operationId": "listMedications",
+      "kind": "response",
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "id": "med-demo-a",
+            "prescriptionId": "rx-demo-a",
+            "name": "示例药品A（虚构）",
+            "shortName": "示例药品A",
+            "category": "口服药",
+            "spec": "示例规格",
+            "dose": "每次 1 片（虚构）",
+            "frequency": "每日 1 次（虚构）",
+            "route": "口服",
+            "course": "2026-07-14 至 2026-07-20",
+            "rawOrder": "虚构原始医嘱，仅用于合同说明。",
+            "hospital": "虚构市第一医院",
+            "department": "虚构门诊科室",
+            "prescriptionAt": "2026-07-13 10:00",
+            "businessAt": "2026-07-13 10:30 发药",
+            "updatedAt": "2026-07-14 06:20",
+            "status": "active",
+            "statusLabel": "当前用药",
+            "dispensed": true,
+            "completeness": "complete",
+            "highRisk": false,
+            "sourceVersion": "demo-version-1",
+            "reminder": { "id": "plan-demo-a", "enabled": true, "state": "active", "times": ["08:00"], "version": 1 }
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "actOnReminderInstance",
+      "kind": "request",
+      "headers": { "Idempotency-Key": "example-action-0001" },
+      "body": { "action": "snoozed", "delayMinutes": 20 }
+    },
+    {
+      "operationId": "actOnReminderInstance",
+      "kind": "response",
+      "status": 200,
+      "body": {
+        "data": {
+          "actionType": "snoozed",
+          "resultState": "snoozed",
+          "actedAt": "2026-07-14 00:10:00",
+          "nextDueAt": "2026-07-14 00:30:00",
+          "operator": "虚构操作者A",
+          "factNotice": "仅记录用户操作，不能证明药物实际服下",
+          "idempotentReplay": false
+        }
+      }
+    },
+    {
+      "operationId": "getMedicationRecords",
+      "kind": "error",
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "family-authorization-invalid",
+          "message": "亲情授权已失效，不能访问该服务对象。",
+          "requestId": "example-request-0001"
+        }
+      }
+    },
+    {
+      "operationId": "getDrugManualDetail",
+      "kind": "response",
+      "status": 200,
+      "body": {
+        "item": {
+          "id": "showapi:000000000000000000000000",
+          "upstreamId": "000000000000000000000000",
+          "name": "示例药品信息（虚构）",
+          "spec": "示例规格",
+          "manufacturer": "示例生产企业",
+          "approval": "示例批准文号",
+          "dosageForm": "示例剂型",
+          "sourceKind": "third-party-structured-api",
+          "source": "第三方信息源",
+          "version": "供应商未提供说明书版本",
+          "presentationStatus": "third-party-structured-unverified",
+          "pdfAvailable": false,
+          "pdfHref": null,
+          "sections": {
+            "functionalIndications": "供应商示例字段，不用于真实医疗判断。",
+            "dosage": "供应商示例字段，不生成个人提醒。",
+            "storage": "供应商示例字段。"
+          },
+          "guide": {},
+          "warnings": ["请以包装内说明书为准。"]
+        },
+        "cached": false
+      }
+    }
+  ]
+}

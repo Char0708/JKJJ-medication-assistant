@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>用药助手 · 本地演示运行台</title>
+  <style>
+    :root { color: #17324d; background: #f3f7fb; font-family: system-ui, "Microsoft YaHei", sans-serif; }
+    body { margin: 0; padding: 28px; }
+    header, section { max-width: 1100px; margin: 0 auto 18px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    h1 { margin: 0 0 8px; font-size: 26px; } p { margin: 0; color: #61758a; }
+    button { border: 0; border-radius: 10px; padding: 11px 16px; background: #1677ff; color: white; cursor: pointer; font-weight: 700; }
+    button:disabled { opacity: .55; cursor: wait; }
+    .notice { padding: 14px 16px; border: 1px solid #f0c36a; background: #fff8e7; border-radius: 12px; color: #714d00; }
+    .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .card, .panel { background: white; border: 1px solid #dfe8f1; border-radius: 14px; box-shadow: 0 8px 30px rgba(30,75,110,.06); }
+    .card { padding: 16px; } .card strong { display: block; font-size: 28px; margin-top: 5px; }
+    .panel { padding: 18px; overflow: auto; }
+    .panel h2 { margin: 0 0 14px; font-size: 19px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid #edf2f6; text-align: left; white-space: nowrap; }
+    th { color: #61758a; } .state { font-weight: 700; } .sent { color: #07834c; } .failed { color: #c33232; }
+    code { font-size: 12px; color: #425d75; }
+    @media (max-width: 760px) { body { padding: 16px; } header { align-items: flex-start; flex-direction: column; } .cards { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1>本地演示运行台</h1><p>模拟消息发件箱与脱敏审计，只用于开发排查。</p></div>
+    <button id="process">发送一批模拟消息</button>
+  </header>
+  <section class="notice">此页面不能修改医院处方、医嘱或剂量；所有身份、消息和日志均为虚构演示数据。</section>
+  <section class="cards" id="summary"></section>
+  <section class="panel"><h2>模拟处方同步（脱敏）</h2><table><thead><tr><th>记录引用</th><th>处方状态</th><th>发药状态</th><th>上游更新时间</th><th>版本引用</th></tr></thead><tbody id="sync"></tbody></table></section>
+  <section class="panel"><h2>提醒任务与运行异常</h2><table><thead><tr><th>类型</th><th>状态 / 错误码</th><th>数量</th></tr></thead><tbody id="operations"></tbody></table></section>
+  <section class="panel"><h2>模拟消息发件箱</h2><table><thead><tr><th>状态</th><th>渠道</th><th>尝试</th><th>下次/送达</th><th>追踪 ID</th></tr></thead><tbody id="outbox"></tbody></table></section>
+  <section class="panel"><h2>脱敏审计</h2><table><thead><tr><th>时间</th><th>事件</th><th>结果</th><th>资源类型</th><th>资源哈希</th></tr></thead><tbody id="audit"></tbody></table></section>
+  <script>
+    const headers = { 'X-Demo-Actor-Id': 'user-admin', 'Content-Type': 'application/json' };
+    const safe = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[char]));
+    async function api(path, options = {}) {
+      const response = await fetch(path, { ...options, headers: { ...headers, ...(options.headers || {}) } });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error?.message || '请求失败');
+      return payload.data;
+    }
+    async function load() {
+      const [overview, outbox, audit] = await Promise.all([api('/api/admin/overview'), api('/api/admin/outbox'), api('/api/admin/audit')]);
+      const counts = Object.fromEntries(['pending','retry-scheduled','sent','failed'].map((state) => [state, outbox.filter((item) => item.state === state).length]));
+      document.querySelector('#summary').innerHTML = [
+        ['处方记录', Object.values(overview.prescriptionSync.byStatus).reduce((sum, value) => sum + value, 0)],
+        ['提醒计划', Object.values(overview.reminderJobs.plansByState).reduce((sum, value) => sum + value, 0)],
+        ['待发送', counts.pending], ['等待重试', counts['retry-scheduled']], ['已发送', counts.sent], ['最终失败', counts.failed]
+      ].map(([label, value]) => `<div class="card"><span>${safe(label)}</span><strong>${safe(value)}</strong></div>`).join('');
+      document.querySelector('#sync').innerHTML = overview.prescriptionSync.latest.map((item) => `<tr><td><code>${safe(item.recordRef)}</code></td><td>${safe(item.status)}</td><td>${safe(item.dispensedStatus)}</td><td>${safe(item.sourceUpdatedAt)}</td><td><code>${safe(item.sourceVersionRef)}</code></td></tr>`).join('') || '<tr><td colspan="5">暂无同步记录</td></tr>';
+      const operationRows = [
+        ...Object.entries(overview.reminderJobs.plansByState).map(([state, count]) => ['提醒计划', state, count]),
+        ...Object.entries(overview.reminderJobs.instancesByState).map(([state, count]) => ['提醒实例', state, count]),
+        ...overview.exceptions.map((item) => ['运行异常', item.code, item.count])
+      ];
+      document.querySelector('#operations').innerHTML = operationRows.map(([type, state, count]) => `<tr><td>${safe(type)}</td><td>${safe(state)}</td><td>${safe(count)}</td></tr>`).join('') || '<tr><td colspan="3">暂无任务或异常</td></tr>';
+      document.querySelector('#outbox').innerHTML = outbox.map((item) => `<tr><td class="state ${safe(item.state)}">${safe(item.state)}</td><td>${safe(item.channel)}</td><td>${safe(item.attemptCount)} / ${safe(item.maxAttempts)}</td><td>${safe(item.sentAt || item.nextAttemptAt)}</td><td><code>${safe(item.id)}</code></td></tr>`).join('') || '<tr><td colspan="5">暂无消息</td></tr>';
+      document.querySelector('#audit').innerHTML = audit.map((item) => `<tr><td>${safe(item.occurredAt)}</td><td>${safe(item.eventType)}</td><td>${safe(item.outcome)}</td><td>${safe(item.resourceType)}</td><td><code>${safe((item.resourceIdHash || '').slice(0, 16))}…</code></td></tr>`).join('') || '<tr><td colspan="5">暂无审计</td></tr>';
+    }
+    document.querySelector('#process').addEventListener('click', async (event) => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      try { await api('/api/admin/outbox/process', { method: 'POST', headers: { 'Idempotency-Key': `admin-process-${crypto.randomUUID()}` }, body: JSON.stringify({ limit: 20 }) }); await load(); }
+      finally { button.disabled = false; }
+    });
+    load().catch((error) => { document.querySelector('#summary').textContent = error.message; });
+  </script>
+</body>
+</html>

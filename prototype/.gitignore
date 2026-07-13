@@ -1,0 +1,6 @@
+node_modules/
+dist/
+vite.stdout.log
+vite.stderr.log
+*.local
+public/manuals/*.pdf

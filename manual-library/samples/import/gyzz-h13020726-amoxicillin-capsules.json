@@ -1,0 +1,370 @@
+{
+  "schemaVersion": "1.0.0",
+  "manualId": "gyzz-h13020726-amoxicillin-capsules",
+  "product": {
+    "drugName": "阿莫西林胶囊",
+    "genericName": "阿莫西林胶囊",
+    "brandName": null,
+    "approvalNumber": "国药准字H13020726",
+    "dosageForm": "胶囊剂",
+    "specification": "0.25g（按C16H19N3O5S计0.25g）",
+    "marketingAuthorizationHolder": null,
+    "manufacturer": "华北制药股份有限公司"
+  },
+  "source": {
+    "authority": "CDE",
+    "pageUrl": "https://www.cde.org.cn/hymlj/detailPage/5c6cc57c06517162803a6f67ddcb956c",
+    "pdfUrl": null,
+    "sourceRecordId": "5c6cc57c06517162803a6f67ddcb956c",
+    "retrievedAt": "2026-07-12T18:35:37+08:00",
+    "downloadFileName": "国药准字H13020726_阿莫西林胶囊.pdf",
+    "accessMethod": "user-provided-official-download",
+    "usageScope": "internal-pilot-only",
+    "licenseStatus": "pending"
+  },
+  "document": {
+    "originalFile": "samples/original/gyzz-h13020726-amoxicillin-capsules.pdf",
+    "sha256": "5811daad26aabefd2b34892ce52e8ca3cd6c3414ac8651b7a2fa348997ff6371",
+    "mimeType": "application/pdf",
+    "byteSize": 265790,
+    "pageCount": 8,
+    "pdfMetadata": {
+      "creationDateRaw": "D:20200113000500Z",
+      "modificationDateRaw": "D:20250131140841+08'00'",
+      "producer": "Aspose.Words for Java 15.8.0.0",
+      "creator": "Microsoft Office Word",
+      "fingerprint": "3b52668b0bb3d44b40840a91d6ef2675"
+    }
+  },
+  "version": {
+    "versionLabel": "CDE 获取于 2026-07-12；PDF 元数据修改时间 2025-01-31；正文未填写核准日期和修改日期",
+    "officialApprovedAt": null,
+    "officialRevisedAt": [],
+    "effectiveAt": null,
+    "supersedesVersionId": null,
+    "isCurrentAtRetrieval": null,
+    "manualVersionId": "gyzzh13020726-20260712-5811daad26aa"
+  },
+  "sections": {
+    "genericName": {
+      "heading": "药品名称",
+      "text": "通用名称：阿莫西林胶囊\n英文名称： Amoxicillin Capsules \n汉语拼音： Amoxilin Jiaonang",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "extractionMethod": "native-text",
+      "confidence": 0.9,
+      "reviewStatus": "verified"
+    },
+    "ingredients": {
+      "heading": "成份",
+      "text": "本品主要成份为阿莫西林。\n化学名称： (2S ， 5R ， 6R)-3 ， 3- 二甲基 -6-[(R)- （ - ） -2- 氨基 -2- (4- 羟基苯基 ) 乙酰氨基 ] -\n7- 氧代 -4- 硫杂 -1- 氮杂双环 [3.2.0] 庚烷 -2- 甲酸三水合物。 \n化学结构式： \n分子式： C 16 H 19 N 3 O 5 S · 3H 2 O \n分子量： 419.46",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "extractionMethod": "native-text",
+      "confidence": 0.9,
+      "reviewStatus": "verified"
+    },
+    "description": {
+      "heading": "性状",
+      "text": "本品内容物为白色至黄色粉末或颗粒。",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "extractionMethod": "native-text",
+      "confidence": 0.9,
+      "reviewStatus": "verified"
+    },
+    "functionalIndications": {
+      "heading": "适应症",
+      "text": "阿莫西林适用于敏感菌（不产 β 内酰胺酶菌株）所致的成人与儿童的下列感染 :\n1 ．溶血链球菌、肺炎链球菌、葡萄球菌或流感嗜血杆菌所致中耳炎、鼻窦炎、咽炎、\n扁桃体炎等上呼吸道感染。 \n2 ．大肠埃希菌、奇异变形杆菌或粪肠球菌所致的泌尿生殖道感染。 \n3 ．溶血链球菌、葡萄球菌或大肠埃希菌所致的皮肤软组织感染。 \n4 ．溶血链球菌、肺炎链球菌、葡萄球菌或流感嗜血杆菌所致急性支气管炎、肺炎等下\n呼吸道感染。 \n5 ．与其他药物联用根除幽门螺杆菌。\n使用时应参考官方抗菌药物临床应用指导原则。",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "extractionMethod": "native-text",
+      "confidence": 0.9,
+      "reviewStatus": "verified"
+    },
+    "specification": {
+      "heading": "规格",
+      "text": "0.25g \n按 C 16 H 19 N 3 O 5 S 计 0.25g",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "extractionMethod": "native-text",
+      "confidence": 0.9,
+      "reviewStatus": "verified"
+    },
+    "dosage": {
+      "heading": "用法用量",
+      "text": "口服，不能打开胶囊，用水送服。食物不影响本品的吸收。 \n成人及儿童 \n在患者无症状或已经获得细菌根除证据的时间之后，应继续治疗至少 48 至 72 小时。 建议\n对化脓性链球菌引起的任何感染进行至少 10 天的治疗，以防止急性风湿热的发生。 在某\n些感染中，治疗可能需要数周。在停止治疗后数月，可能有必要继续进行临床和 / 或细菌学\n随访。\n儿童建议选用适合的剂型服用。 \n感染部位 感染严重 1 \n程度\n成人及体重≥40kg 儿童通\n常用量\n体重＜ 40kg 儿童（大于 3 \n个月）通常 用量 \n耳、鼻、咽喉\n部感染\n皮肤软组织感\n染\n泌尿生殖道感\n染\n轻中度感染\n严重感染 \n500 mg 每 12 小时 1 次或 250 mg \n每 8 小时 1 次 \n500 mg 每 8 小时 1 次 \n25 mg/kg/ 日，分 2 次服用（每 12 \n小时 1 次） 或 20 mg/kg/ 日，分 3 \n次服用（每 8 小时 1 次） \n45 mg/kg/ 日，分 2 次服用（每 12 \n小时 1 次） 或 40 mg/kg/ 日，分 3 \n次服用（每 8 小时 1 次） \n下呼吸道感染 轻中度或严\n重感染 \n500 mg 每 8 小时 1 次 45 mg/kg/ 日，分 2 次服用（每 \n12 小时 1 次） 或 40 mg/kg/ 日，\n分 3 次服用（每 8 小时 1 次） \n注： 1. 对阿莫西林敏感性中等的细菌引起的感染应参考严重感染的推荐给药剂量 \n幽门螺杆菌感染的治疗剂量 \n推荐成人口服剂量为阿莫西林 1g ，给予每日两次（每 12 小时 1 次），联合其他药物治疗。\n请参阅联合使用的其他药物说明书及相关指南。 \n肾损害患者 \n肾功能受损的患者一般不需要减少剂量，除非损伤严重。\n肾小球滤过率为 10 至 30 毫升 / 分钟的患者应依据感染的严重程度接受 500 毫克或 250 毫克，\n每 12 小时 1 次。\n肾小球滤过率小于 10 毫升 / 分钟的患者应依据感染的严重程度接受 500 毫克或 250 毫克，\n每 24 小时 1 次。\n血液透析患者应依据感染的严重程度接受 500 毫克或 250 毫克，每 24 小时 1 次。应该在透\n析期间和结束时接受额外的剂量。\n目前对儿童肾功能损害患者没有剂量建议。 \n肝功能损害 \n需谨慎给药并定期监测肝功能（见【注意事项】和【不良反应】 ） 。 \n老年人 \n可无需考虑剂量调整。但由于老年人肾功能降低的可能性较大，因此在剂量选择时应谨慎\n（见 【老年用药】 ） 。",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "extractionMethod": "native-text",
+      "confidence": 0.9,
+      "reviewStatus": "verified"
+    },
+    "adverseReactions": {
+      "heading": "不良反应",
+      "text": "国外报道最常见的药物不良反应是腹泻、恶心和皮疹。\n下表按 MedDRA 系统器官分类法列出了国外阿莫西林临床研究和上市后监测的药物不良反\n应。\n下列术语用于划分不良反应的发生率。\n非常常见（ ≥1/10 ）\n常见（ ≥1/100 至 <1/10 ）\n少见（ ≥1/1,000 至 <1/100 ）\n罕见（ ≥1/10,000 至 <1/1,000 ）\n非常罕见（ <1/10,000 ）\n未知（无法从现有数据中估算） \n感染和侵染类疾病 \n非常罕见 皮肤粘膜念珠菌病 \n血液和淋巴系统疾病 \n非常罕见 可逆性白细胞减少症（包括重度中性粒细胞减少症或粒\n细胞缺乏症），可逆性血小板减少症和溶血性贫血。\n出血时间及凝血酶原时间延长（见【注意事项】 ）。 \n免疫系统疾病 \n非常罕见 严重的过敏反应，包括血管神经性水肿、过敏反应、血\n清病、过敏性血管炎（见【注意事项】 ）。\n未知 赫氏反应（见【注意事项】 ）。 \n神经系统疾病 \n非常罕见 痉挛、眩晕、抽搐（见【注意事项】 ）。 \n胃肠系统疾病 \n国外临床试验数据 \n* 常见 腹泻和恶心 \n* 少见 呕吐\n国外上市后数据\n非常罕见 抗生素相关性结肠炎（包括假膜性肠炎、出血性结肠炎，\n见【注意事项】 ）。\n黑舌病 \n肝胆系统疾病 \n非常罕见 肝炎和胆汁淤积性黄疸。 AST 和 / 或 ALT 中度升高 \n皮肤和皮下组织疾病 \n国外临床试验数据 \n* 常见 皮疹 \n* 少见 荨麻疹和瘙痒\n国外上市后数据\n非常罕见 皮肤反应，如多形性红斑、 Stevens Johnson 综合征、中\n毒性表皮坏死松解症、大疱型剥脱性皮炎、急性泛发性\n发疹性脓疱病（ AGEP ）和伴嗜酸性粒细胞增多和系统症\n状的药物反应（ DRESS ） 。 （见【注意事项】 ） \n肾脏和泌尿系统疾病 \n非常罕见 间质性肾炎\n结晶尿（见【注意事项】和【药物过量】 ） \n* 这些不良事件的发生率来源于国外约 6000 名成人和儿童患者服用阿莫西林的临床研究。",
+      "pageStart": 2,
+      "pageEnd": 3,
+      "extractionMethod": "native-text",
+      "confidence": 0.9,
+      "reviewStatus": "verified"
+    },
+    "contraindications": {
+      "heading": "禁忌",
+      "text": "青霉素过敏及青霉素皮肤试验阳性患者禁用。\n对其他 β- 内酰胺剂（如头孢菌素、碳青霉烯类、单环 β- 内酰胺类）有严重的速发型超\n敏反应（如过敏反应）者禁用。",
+      "pageStart": 3,
+      "pageEnd": 4,
+      "extractionMethod": "native-text",
+      "confidence": 0.9,
+      "reviewStatus": "verified"
+    },
+    "precautions": {
+      "heading": "注意事项",
+      "text": "过敏反应\n阿莫西林开始治疗前，仔细询问以前对青霉素类、头孢菌素类和其他 β - 内酰胺类药物\n的过敏史。用前必须做青霉素钠皮肤试验，阳性反应者禁用。已有报道患者在使用青霉素\n治疗时出现严重的甚至偶尔会致命的超敏反应（包括过敏反应和重度皮肤不良反应）。这\n些反应更可能在有青霉素过敏史以及过敏体质中发生。如果发生过敏反应，应停用阿莫西\n林并进行适当的替代治疗。\n非敏感微生物\n阿莫西林不适合某些类型感染的治疗，除非病原体已经被记录并已知对阿莫西林高度\n敏感或病原体很可能适合用阿莫西林治疗。尤其在治疗泌尿道感染和耳、鼻、咽喉的严重\n感染者时。\n抽搐\n抽搐可能发生在肾功能受损、接受高剂量的患者或有诱发因素的患者（如癫痫发作史、\n治疗中的癫痫或脑膜疾病） 。\n肾功能损害\n肾损害的患者需要依据受损程度进行剂量调整（见【用法用量】 ） 。\n皮肤反应\n治疗开始时出现泛发性红斑伴脓疱可能是急性泛发性发疹性脓疱病的症状（ AGEP ）\n（见【不良反应】 ） 。这种反应需要停用阿莫西林，禁止任何后续治疗。\n如果怀疑是传染性单核细胞增多症，应避免使用阿莫西林，因为使用阿莫西林后出现\n麻疹样皮疹可能与此病有关。\n赫氏反应\n国外有使用阿莫西林治疗莱姆病时出现赫氏反应（见【不良反应】 ） 。它直接影响阿莫\n西林对莱姆病伯氏疏螺旋体的杀菌活性。这是一种常见的莱姆病抗菌治疗的自限性结果。\n非敏感微生物的过度生长\n长期使用阿莫西林可能会导致非敏感菌的过度生长。\n据报道，几乎所有的抗菌药物都有抗生素相关性结肠炎，严重程度可能从轻度到危及\n生命（见【不良反应】 ） 。因此，最重要的是诊断病人是原有的腹泻还是抗生素使用后导致\n的腹泻。如果发生抗生素相关性结肠炎，应立即停用阿莫西林，咨询医生并开始适当的治\n疗。这种情况下禁用抗蠕动药。\n长期的治疗\n长期治疗过程中应定期评估器官系统功能，包括肾、肝和造血功能。已报告有肝酶升\n高和血细胞计数变化（见【不良反应】 ） 。\n抗凝剂\n在接受阿莫西林治疗的患者中很少有报道凝血酶原时间延长。当与抗凝剂同时给药时\n应进行适当的监测。为了达到所需要的抗凝水平，可能需要调整口服抗凝剂的剂量。 （见\n【药物相互作用】和【不良反应】 ）\n结晶尿\n主要在阿莫西林注射疗法中，患者出现尿量减少，并观察到少量尿结晶。在给予大剂\n量阿莫西林时，最好保持足够的液体摄入量和尿量，以便降低阿莫西林结晶尿的可能性。\n膀胱插管患者应定期检查导管情况（见【不良反应】和【药物过量】 ） 。\n干扰诊断测试\n血清和尿中的阿莫西林可能影响某些实验室检查。由于阿莫西林在尿中的高浓度，采\n用化学方法常出现假阳性。\n建议阿莫西林治疗期间测试尿糖时，使用葡萄糖氧化酶法。\n阿莫西林的存在可能影响孕妇雌三醇的测定结果。\n耐药菌的形成 \n在未确诊或并非高度怀疑细菌感染的情况下，给患者开具阿莫西林可能不会使患者获\n益，且增加耐药菌的形成。\n对驾驶和使用机器能力的影响\n尚未开展对驾驶和使用机器能力影响的研究。然而，可能出现不良反应（如过敏反应、\n头晕、抽搐） ，这可能会影响驾驶和使用机器的能力（见【不良反应】 ） 。",
+      "pageStart": 4,
+      "pageEnd": 5,
+      "extractionMethod": "native-text",
+      "confidence": 0.9,
+      "reviewStatus": "verified"
+    },
+    "pregnancyLactation": {
+      "heading": "孕妇及哺乳期妇女用药",
+      "text": "妊娠\n动物研究并未显示直接或间接的生殖毒性。有限的数据显示人类在妊娠期使用阿莫西\n林并不会增加先天畸形的风险。当潜在的治疗收益大于治疗相关的潜在风险时，阿莫西林\n可用于妊娠期。\n哺乳期\n阿莫西林可少量分泌至乳汁，可能有致敏的风险。因此，母乳喂养的婴儿可能出现腹\n泻和黏膜真菌感染，可能不得不终止母乳喂养。经过医生对获益 / 风险评估后，阿莫西林才\n能在哺乳期使用。\n生育力\n目前尚无数据显示阿莫西林对人类生育能力有影响。动物体内的生殖研究显示对生育\n力无影响。",
+      "pageStart": 5,
+      "pageEnd": 6,
+      "extractionMethod": "native-text",
+      "confidence": 0.9,
+      "reviewStatus": "verified"
+    },
+    "pediatric": {
+      "heading": "儿童用药",
+      "text": "见【用法用量】 。",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "extractionMethod": "native-text",
+      "confidence": 0.9,
+      "reviewStatus": "verified"
+    },
+    "geriatric": {
+      "heading": "老年用药",
+      "text": "可无需考虑剂量调整（见【用法用量】 ） 。但由于老年人肾功能降低的可能性\n较大，因此在剂量选择时应谨慎，可选择监测肾功能。",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "extractionMethod": "native-text",
+      "confidence": 0.9,
+      "reviewStatus": "verified"
+    },
+    "interactions": {
+      "heading": "药物相互作用",
+      "text": "丙磺舒\n不推荐与丙磺舒联用。丙磺舒降低阿莫西林的肾小管分泌。同时使用丙磺舒可能导致\n阿莫西林血药浓度增加和留存时间延长。\n别嘌醇\n别嘌醇治疗期间与阿莫西林联用可增加过敏性皮肤反应的可能性。\n四环素类\n四环素类和其他抗菌药物可能会干扰阿莫西林的杀菌效果。\n口服抗凝药\n口服抗凝药及青霉素类抗生素在实践中被广泛应用，尚无相互作用的报道。然而，根\n据文献，使用醋硝香豆素或华法林的患者合并使用一个疗程的阿莫西林，有国际标准化比\n值增加的情况。如果必须联合用药，随着阿莫西林的添加和撤出，应该仔细监测凝血酶原\n时间和国际标准化比值。此外，可能需要调整口服抗凝剂的剂量（见【注意事项】和【不\n良反应】 ） 。\n甲氨蝶呤\n青霉素类药物可减少甲氨蝶呤的排泄，导致潜在毒性的增加。",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "extractionMethod": "native-text",
+      "confidence": 0.9,
+      "reviewStatus": "verified"
+    },
+    "overdose": {
+      "heading": "药物过量",
+      "text": "过量的症状和体征：\n胃肠道症状（如恶心、呕吐和腹泻） 、水电解质平衡紊乱可能是明显的。阿莫西林结晶\n尿在某些情况下已被观察到可导致肾功能衰竭。肾功能受损或接受高剂量的患者可能发生\n抽搐（见【注意事项】和【不良反应】 ） 。\n中毒治疗：\n胃肠道症状可对症治疗，注意水、电解质平衡。阿莫西林可通过血液透析从循环中清\n除。",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "extractionMethod": "native-text",
+      "confidence": 0.9,
+      "reviewStatus": "verified"
+    },
+    "pharmacologyToxicology": {
+      "heading": "药理毒理",
+      "text": "阿莫西林为青霉素类抗生素，对肺炎链球菌、溶血性链球菌等链球菌属、不产青霉素\n酶葡萄球菌、粪肠球菌等需氧革兰阳性球菌，大肠埃希菌、奇异变形杆菌、沙门菌属、流\n感嗜血杆菌、淋病奈瑟菌等需氧革兰阴性菌的不产 β-内酰胺酶菌株及幽门螺杆菌具有良\n好的抗菌活性。\n阿莫西林通过与细菌青霉素结合蛋白（ PBPs ）结合，抑制细菌细胞壁合成而发挥杀菌\n作用，可使细菌迅速成为球状体而溶解、破裂。",
+      "pageStart": 6,
+      "pageEnd": 7,
+      "extractionMethod": "native-text",
+      "confidence": 0.9,
+      "reviewStatus": "verified"
+    },
+    "pharmacokinetics": {
+      "heading": "药代动力学",
+      "text": "吸收\n阿莫西林在生理 pH 水溶液中完全溶解。口服给药后吸收迅速。口服后，阿莫西林的\n生物利用度约为 70% 。血药浓度达峰时间（ T max ）约为 1h 。\n健康志愿者在空腹状态下每日三次服用 250 mg 阿莫西林的药代动力学研究结果如下： \nC max T max * AUC (0-24h) T ½ \n(μg/ml) (h) (μg.h/ml) (h)\n3.3 ± 1.12 1.5 (1.0-2.0) 26.7 ± 4.56 1.36 ± 0.56\n* 中位值 ( 范围 ) \n在 250-3000mg 剂量范围内，生物利用度与剂量呈线性关系（测量 C max 和 AUC 值）。 \n吸收不受进食影响。\n血液透析可清除阿莫西林。\n分布\n阿莫西林的蛋白结合率约为 18% ，表观分布体积约为 0.3 至 0.4 L/ kg 。\n静脉给药后，在胆囊、腹部组织、皮肤、脂肪、肌肉组织、滑膜和腹膜液、胆汁和脓\n液中均有阿莫西林分布。阿莫西林不能充分分布到脑脊液中。\n在动物研究中，无证据显示有明显的药物衍生物组织潴留。与多数青霉素一样，阿莫\n西林可以在母乳中检测到（见【孕妇及哺乳期妇女用药】 ）。\n阿莫西林已证实能通过胎盘屏障（见【孕妇及哺乳期妇女用药】 ）。\n生物转化\n部分阿莫西林以无活性的青霉噻唑酸形式通过尿液排出，相当于初始剂量的 10% 至 25% 。\n清除\n阿莫西林主要通过肾脏清除。\n在健康受试者中，阿莫西林的平均清除半衰期约为 1h ，平均总清除率约为 25L/h 。单\n次给予 250mg 或 500mg 阿莫西林， 6 小时内大约 60-70% 的阿莫西林以原型药形式自尿液\n中排出。多项研究显示在 24h 周期内， 50-85% 的阿莫西林自尿液排出。\n合并使用丙磺舒会延缓阿莫西林的排泄（见【药物相互作用】 ）。\n年龄\n对于 3 个月至 2 岁的儿童、年龄较大的儿童及成人，阿莫西林的消除半衰期是相似的。\n对于非常年幼的儿童（包括早产新生儿），在出生后的第 1 周，由于肾脏消除途径不成熟，\n给药间隔不应超过每日两次。由于老年患者肾功能下降的可能性较大，应在剂量选择时加\n以注意，并且可能要监测肾功能。\n性别\n健康男性和女性受试者口服阿莫西林后，性别对阿莫西林的药代动力学没有显著影响。\n肾功能损伤 \n阿莫西林的总血清清除率随肾功能降低而成比例下降（见 【用法用量】和【注意事项】 ）。\n肝功能损伤\n肝功能损伤患者应谨慎服用，并定期监测肝功能。",
+      "pageStart": 7,
+      "pageEnd": 8,
+      "extractionMethod": "native-text",
+      "confidence": 0.9,
+      "reviewStatus": "verified"
+    },
+    "storage": {
+      "heading": "贮藏",
+      "text": "不超过 25 ℃。",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "extractionMethod": "native-text",
+      "confidence": 0.9,
+      "reviewStatus": "verified"
+    },
+    "packaging": {
+      "heading": "包装",
+      "text": "铝塑泡罩板， (1) 2 × 10 粒 / 板 / 盒， 5 × 10 粒 / 板 / 盒， 20 × 10 粒 / 板 / 盒， 3 × 10 粒 / 板 / \n盒， 4 × 10 粒 / 板 / 盒， 10 × 10 粒 / 板 / 盒， (2) 2 × 12 粒 / 板 / 盒。",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "extractionMethod": "native-text",
+      "confidence": 0.9,
+      "reviewStatus": "verified"
+    },
+    "shelfLife": {
+      "heading": "有效期",
+      "text": "18 个月",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "extractionMethod": "native-text",
+      "confidence": 0.9,
+      "reviewStatus": "verified"
+    },
+    "manufacturer": {
+      "heading": "生产企业",
+      "text": "企业名称：华北制药股份有限公司\n生产地址：石家庄市光华路 282 号\n邮政编码： 050015 \n客户服务电话： 4006128588 、 4006128585 \n网址： www.ncpc.com.cn",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "extractionMethod": "native-text",
+      "confidence": 0.9,
+      "reviewStatus": "verified"
+    }
+  },
+  "processing": {
+    "sourceFormat": "native-text",
+    "parseStatus": "native-text-extracted",
+    "presentationStatus": "structured",
+    "identityMatch": "matched-with-source-metadata",
+    "parserName": "jkjj-local-pdfjs-heading-extractor",
+    "parserVersion": "0.1.0",
+    "overallConfidence": 0.9,
+    "issues": [
+      "PDF 的核准日期、修改日期、执行标准和批准文号标题下均未填写内容。",
+      "PDF 元数据 ModDate 为 2025-01-31T14:08:41+08:00；该值仅用于文件追溯，不等同于官方说明书修改日期。",
+      "批准文号来自用户提供的 CDE 官方下载文件名和对应 CDE 详情页记录；PDF 内药名、规格和生产企业已核对一致。",
+      "CDE 详情页在当前自动化浏览器中无法独立打开，来源页可见字段待后续正常浏览器复验。"
+    ]
+  },
+  "eligibility": {
+    "vaccine": false,
+    "injectable": false,
+    "hospitalAdministrationOnly": false,
+    "prescriptionOnly": true,
+    "selfMedicationSearch": "allowed-with-warning",
+    "fixedReminder": "eligible-with-complete-order",
+    "reasons": [
+      "口服胶囊剂，非疫苗、非注射剂、非仅限医院操作药品。",
+      "抗菌药属于处方药，自备药查询必须提示不得据说明书自行选药。",
+      "只有医院结构化医嘱完整并经用户确认后才可设置固定提醒。"
+    ]
+  },
+  "review": {
+    "status": "completed",
+    "result": "approved",
+    "reviewedAt": "2026-07-12T18:48:22+08:00",
+    "reviewerRole": "项目说明书样本人工核对",
+    "identityFieldsVerified": true,
+    "pdfOpened": true,
+    "pageCountVerified": true,
+    "sectionChecks": [
+      {
+        "section": "genericName",
+        "page": 1,
+        "result": "matched",
+        "note": "通用名称为阿莫西林胶囊。"
+      },
+      {
+        "section": "functionalIndications",
+        "page": 1,
+        "result": "matched",
+        "note": "适应症标题、首段和末项与渲染页一致。"
+      },
+      {
+        "section": "specification",
+        "page": 1,
+        "result": "matched",
+        "note": "规格为0.25g，并含按分子式计的说明。"
+      },
+      {
+        "section": "dosage",
+        "page": 2,
+        "result": "matched",
+        "note": "用法用量跨第1至2页，首段及剂量表已核对。"
+      },
+      {
+        "section": "adverseReactions",
+        "page": 3,
+        "result": "matched",
+        "note": "不良反应表格及章节边界已核对。"
+      },
+      {
+        "section": "contraindications",
+        "page": 3,
+        "result": "matched",
+        "note": "禁忌跨第3至4页。"
+      },
+      {
+        "section": "precautions",
+        "page": 4,
+        "result": "matched",
+        "note": "注意事项跨第4至5页。"
+      },
+      {
+        "section": "pregnancyLactation",
+        "page": 5,
+        "result": "matched",
+        "note": "孕妇及哺乳期妇女用药跨第5至6页。"
+      },
+      {
+        "section": "interactions",
+        "page": 6,
+        "result": "matched",
+        "note": "药物相互作用标题和主要小节已核对。"
+      },
+      {
+        "section": "pharmacologyToxicology",
+        "page": 6,
+        "result": "matched",
+        "note": "药理毒理跨第6至7页。"
+      },
+      {
+        "section": "pharmacokinetics",
+        "page": 7,
+        "result": "matched",
+        "note": "药代动力学跨第7至8页。"
+      },
+      {
+        "section": "storage",
+        "page": 8,
+        "result": "matched",
+        "note": "贮藏为不超过25℃。"
+      },
+      {
+        "section": "packaging",
+        "page": 8,
+        "result": "matched",
+        "note": "包装规格列表与渲染页一致。"
+      },
+      {
+        "section": "shelfLife",
+        "page": 8,
+        "result": "matched",
+        "note": "有效期为18个月。"
+      },
+      {
+        "section": "approvalNumber",
+        "page": 8,
+        "result": "not-present",
+        "note": "PDF 有标题但未填写批准文号；由 CDE 来源元数据提供。"
+      },
+      {
+        "section": "manufacturer",
+        "page": 8,
+        "result": "matched",
+        "note": "企业名称为华北制药股份有限公司。"
+      }
+    ],
+    "notes": [
+      "8页均已渲染为PNG并检查，无缺页、黑块、裁切或不可读文字。",
+      "PDF 为原生文本型；正文中的章节交叉引用已避免误判为新章节。",
+      "批准文号来源证据不是 PDF 正文，页面展示时应保留来源说明。"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+
+> jkjj-medication-assistant-backend@0.1.0 scan:sensitive-logs
+> node scripts/sensitive-log-scan.mjs
+
+Sensitive log scan passed: 60 log/evidence files and audit metadata checked; configured secret values were never printed.

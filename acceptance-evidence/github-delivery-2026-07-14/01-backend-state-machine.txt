@@ -1,0 +1,17 @@
+
+> jkjj-medication-assistant-backend@0.1.0 test:unit
+> node --test test/state-machine.test.js
+
+✔ only the five confirmed snooze options are accepted (1.6594ms)
+✔ snooze is blocked inside the 30-minute safety window before the next plan (19.0534ms)
+✔ handled reminder instances are terminal for user actions (0.2578ms)
+✔ medical-order and prescription states gate fixed reminders (0.3293ms)
+✔ withdrawal, stop and change map to safe plan states (0.1687ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 107.4488

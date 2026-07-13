@@ -1,0 +1,460 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "健康九江用药助手一期演示合同",
+    "version": "1.0.0-phase1",
+    "summary": "独立本地演示闭环与生产适配基线",
+    "description": "本合同描述现有 Node.js/MySQL 演示后端。X-Demo-Actor-Id、虚构处方、模拟亲情授权、模拟人脸结果和 mock-wechat 只能用于非生产环境；生产适配必须由可信网关解析统一身份，客户端传入的主体 ID 不能成为授权依据。"
+  },
+  "servers": [
+    { "url": "http://127.0.0.1:3000/api", "description": "本地虚构演示服务" }
+  ],
+  "tags": [
+    { "name": "System" },
+    { "name": "Identity" },
+    { "name": "Medication" },
+    { "name": "Reminder" },
+    { "name": "Message" },
+    { "name": "DrugReference" },
+    { "name": "DemoAdmin" }
+  ],
+  "security": [{ "demoActor": [] }],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "tags": ["System"],
+        "summary": "检查服务、MySQL 与时区",
+        "security": [],
+        "responses": {
+          "200": { "description": "健康", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Health" } } } },
+          "500": { "$ref": "#/components/responses/InternalError" }
+        }
+      }
+    },
+    "/service-people": {
+      "get": {
+        "operationId": "listServicePeople",
+        "tags": ["Identity"],
+        "summary": "列出本人及已知亲情服务对象",
+        "responses": {
+          "200": { "description": "服务对象", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ServicePeopleEnvelope" } } } },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      }
+    },
+    "/service-people/{subjectId}/verify-access": {
+      "post": {
+        "operationId": "verifyServicePersonAccess",
+        "tags": ["Identity"],
+        "summary": "模拟再次认证并返回服务端授权范围",
+        "parameters": [{ "$ref": "#/components/parameters/SubjectId" }],
+        "responses": {
+          "200": { "description": "模拟认证结果", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AccessVerificationEnvelope" } } } },
+          "403": { "$ref": "#/components/responses/Forbidden" }
+        }
+      }
+    },
+    "/subjects/{subjectId}/medications": {
+      "get": {
+        "operationId": "listMedications",
+        "tags": ["Medication"],
+        "summary": "读取医院用药事实与提醒状态",
+        "parameters": [{ "$ref": "#/components/parameters/SubjectId" }],
+        "responses": {
+          "200": { "description": "用药清单", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MedicationListEnvelope" } } } },
+          "403": { "$ref": "#/components/responses/Forbidden" }
+        }
+      }
+    },
+    "/subjects/{subjectId}/medications/{itemId}": {
+      "get": {
+        "operationId": "getMedication",
+        "tags": ["Medication"],
+        "summary": "读取单条医院用药事实",
+        "parameters": [{ "$ref": "#/components/parameters/SubjectId" }, { "$ref": "#/components/parameters/ItemId" }],
+        "responses": {
+          "200": { "description": "用药详情", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MedicationEnvelope" } } } },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
+    "/subjects/{subjectId}/hospital-medications/{itemId}/reminder-plan": {
+      "put": {
+        "operationId": "upsertHospitalReminderPlan",
+        "tags": ["Reminder"],
+        "summary": "确认或调整医院用药提醒计划",
+        "parameters": [{ "$ref": "#/components/parameters/SubjectId" }, { "$ref": "#/components/parameters/ItemId" }, { "$ref": "#/components/parameters/IdempotencyKey" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/HospitalPlanRequest" } } } },
+        "responses": {
+          "200": { "description": "提醒计划", "headers": { "Idempotent-Replay": { "$ref": "#/components/headers/IdempotentReplay" } }, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PlanEnvelope" } } } },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "409": { "$ref": "#/components/responses/Conflict" }
+        }
+      }
+    },
+    "/subjects/{subjectId}/hospital-medications/{itemId}/reminder-plan/status": {
+      "patch": {
+        "operationId": "setHospitalReminderPlanStatus",
+        "tags": ["Reminder"],
+        "summary": "暂停、恢复或停止医院提醒；不修改医院处方",
+        "parameters": [{ "$ref": "#/components/parameters/SubjectId" }, { "$ref": "#/components/parameters/ItemId" }, { "$ref": "#/components/parameters/IdempotencyKey" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PlanStatusRequest" } } } },
+        "responses": {
+          "200": { "description": "计划状态", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PlanEnvelope" } } } },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "409": { "$ref": "#/components/responses/Conflict" }
+        }
+      }
+    },
+    "/subjects/{subjectId}/personal-reminders": {
+      "get": {
+        "operationId": "listPersonalReminders",
+        "tags": ["Reminder"],
+        "summary": "读取持续标注为用户自述的个人提醒",
+        "parameters": [{ "$ref": "#/components/parameters/SubjectId" }],
+        "responses": {
+          "200": { "description": "个人提醒", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PersonalReminderListEnvelope" } } } },
+          "403": { "$ref": "#/components/responses/Forbidden" }
+        }
+      },
+      "post": {
+        "operationId": "createPersonalReminder",
+        "tags": ["Reminder"],
+        "summary": "创建用户自述个人提醒",
+        "parameters": [{ "$ref": "#/components/parameters/SubjectId" }, { "$ref": "#/components/parameters/IdempotencyKey" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PersonalReminderCreateRequest" } } } },
+        "responses": {
+          "201": { "description": "已创建", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PersonalReminderMutationEnvelope" } } } },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "409": { "$ref": "#/components/responses/Conflict" }
+        }
+      }
+    },
+    "/subjects/{subjectId}/personal-reminders/{reminderId}": {
+      "put": {
+        "operationId": "updatePersonalReminder",
+        "tags": ["Reminder"],
+        "summary": "更新用户自述个人提醒",
+        "parameters": [{ "$ref": "#/components/parameters/SubjectId" }, { "$ref": "#/components/parameters/ReminderId" }, { "$ref": "#/components/parameters/IdempotencyKey" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PersonalReminderUpdateRequest" } } } },
+        "responses": {
+          "200": { "description": "已更新", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PersonalReminderMutationEnvelope" } } } },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "409": { "$ref": "#/components/responses/Conflict" }
+        }
+      },
+      "delete": {
+        "operationId": "deletePersonalReminder",
+        "tags": ["Reminder"],
+        "summary": "软删除并归档个人提醒",
+        "parameters": [{ "$ref": "#/components/parameters/SubjectId" }, { "$ref": "#/components/parameters/ReminderId" }, { "$ref": "#/components/parameters/IdempotencyKey" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/VersionRequest" } } } },
+        "responses": {
+          "200": { "description": "已删除", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PersonalReminderMutationEnvelope" } } } },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "409": { "$ref": "#/components/responses/Conflict" }
+        }
+      }
+    },
+    "/subjects/{subjectId}/personal-reminders/{reminderId}/status": {
+      "patch": {
+        "operationId": "setPersonalReminderStatus",
+        "tags": ["Reminder"],
+        "summary": "暂停或恢复个人提醒",
+        "parameters": [{ "$ref": "#/components/parameters/SubjectId" }, { "$ref": "#/components/parameters/ReminderId" }, { "$ref": "#/components/parameters/IdempotencyKey" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PersonalStatusRequest" } } } },
+        "responses": {
+          "200": { "description": "状态已更新", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PersonalReminderMutationEnvelope" } } } },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "409": { "$ref": "#/components/responses/Conflict" }
+        }
+      }
+    },
+    "/subjects/{subjectId}/today": {
+      "get": {
+        "operationId": "listTodayReminders",
+        "tags": ["Reminder"],
+        "summary": "读取当日持久化提醒实例",
+        "parameters": [{ "$ref": "#/components/parameters/SubjectId" }],
+        "responses": {
+          "200": { "description": "今日提醒", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/TodayEnvelope" } } } },
+          "403": { "$ref": "#/components/responses/Forbidden" }
+        }
+      }
+    },
+    "/subjects/{subjectId}/records": {
+      "get": {
+        "operationId": "getMedicationRecords",
+        "tags": ["Reminder"],
+        "summary": "读取 7/30 天持久化操作记录统计",
+        "parameters": [{ "$ref": "#/components/parameters/SubjectId" }, { "name": "days", "in": "query", "schema": { "type": "integer", "enum": [7, 30], "default": 7 } }],
+        "responses": {
+          "200": { "description": "记录统计", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RecordsEnvelope" } } } },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "403": { "$ref": "#/components/responses/Forbidden" }
+        }
+      }
+    },
+    "/subjects/{subjectId}/reminder-instances/{instanceId}/actions": {
+      "post": {
+        "operationId": "actOnReminderInstance",
+        "tags": ["Reminder"],
+        "summary": "记录已服、稍后、跳过或暂停",
+        "parameters": [{ "$ref": "#/components/parameters/SubjectId" }, { "$ref": "#/components/parameters/InstanceId" }, { "$ref": "#/components/parameters/IdempotencyKey" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ReminderActionRequest" } } } },
+        "responses": {
+          "200": { "description": "用户操作记录；不能证明实际服药", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ReminderActionEnvelope" } } } },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "409": { "$ref": "#/components/responses/Conflict" }
+        }
+      }
+    },
+    "/subjects/{subjectId}/messages": {
+      "get": {
+        "operationId": "listSubjectMessages",
+        "tags": ["Message"],
+        "summary": "读取当前操作者自己的模拟消息",
+        "parameters": [{ "$ref": "#/components/parameters/SubjectId" }, { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 100, "default": 50 } }],
+        "responses": {
+          "200": { "description": "模拟消息", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MessageListEnvelope" } } } },
+          "403": { "$ref": "#/components/responses/Forbidden" }
+        }
+      }
+    },
+    "/subjects/{subjectId}/messages/{outboxId}/retry": {
+      "post": {
+        "operationId": "retryOwnMessage",
+        "tags": ["Message"],
+        "summary": "在剩余次数内请求重试当前操作者自己的模拟消息",
+        "parameters": [{ "$ref": "#/components/parameters/SubjectId" }, { "$ref": "#/components/parameters/OutboxId" }, { "$ref": "#/components/parameters/IdempotencyKey" }],
+        "responses": {
+          "200": { "description": "重试结果", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MessageRetryEnvelope" } } } },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
+    "/drug-manuals/search": {
+      "get": {
+        "operationId": "searchDrugManuals",
+        "tags": ["DrugReference"],
+        "summary": "按名称查询第三方结构化药品信息",
+        "parameters": [
+          { "name": "q", "in": "query", "required": true, "schema": { "type": "string", "minLength": 1, "maxLength": 100 } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1, "default": 1 } },
+          { "name": "maxResult", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 20, "default": 10 } }
+        ],
+        "responses": {
+          "200": { "description": "不得自动选择第一条的第三方记录列表", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/DrugSearchResponse" } } } },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "502": { "$ref": "#/components/responses/UpstreamError" },
+          "503": { "$ref": "#/components/responses/UpstreamError" }
+        }
+      }
+    },
+    "/drug-manuals/detail/{drugId}": {
+      "get": {
+        "operationId": "getDrugManualDetail",
+        "tags": ["DrugReference"],
+        "summary": "读取用户明确选择的第三方药品记录",
+        "parameters": [{ "name": "drugId", "in": "path", "required": true, "schema": { "type": "string", "pattern": "^[a-fA-F0-9]{24}$" } }],
+        "responses": {
+          "200": { "description": "第三方药品信息", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/DrugDetailResponse" } } } },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "502": { "$ref": "#/components/responses/UpstreamError" },
+          "503": { "$ref": "#/components/responses/UpstreamError" }
+        }
+      }
+    },
+    "/admin/overview": {
+      "get": {
+        "operationId": "getDemoAdminOverview",
+        "tags": ["DemoAdmin"],
+        "summary": "查看虚构同步、提醒、消息、异常与迁移摘要",
+        "responses": {
+          "200": { "description": "脱敏运行摘要", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AdminOverviewEnvelope" } } } },
+          "403": { "$ref": "#/components/responses/Forbidden" }
+        }
+      }
+    },
+    "/admin/outbox": {
+      "get": {
+        "operationId": "listDemoOutbox",
+        "tags": ["DemoAdmin"],
+        "summary": "查看模拟 Outbox",
+        "parameters": [{ "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 200, "default": 100 } }],
+        "responses": {
+          "200": { "description": "Outbox 记录", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/GenericListEnvelope" } } } },
+          "403": { "$ref": "#/components/responses/Forbidden" }
+        }
+      }
+    },
+    "/admin/audit": {
+      "get": {
+        "operationId": "listDemoAudit",
+        "tags": ["DemoAdmin"],
+        "summary": "查看脱敏审计",
+        "parameters": [{ "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 200, "default": 100 } }],
+        "responses": {
+          "200": { "description": "审计记录", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AuditListEnvelope" } } } },
+          "403": { "$ref": "#/components/responses/Forbidden" }
+        }
+      }
+    },
+    "/admin/outbox/process": {
+      "post": {
+        "operationId": "processDemoOutbox",
+        "tags": ["DemoAdmin"],
+        "summary": "执行一批模拟消息",
+        "parameters": [{ "$ref": "#/components/parameters/IdempotencyKey" }],
+        "requestBody": { "content": { "application/json": { "schema": { "type": "object", "properties": { "limit": { "type": "integer", "minimum": 1, "maximum": 100, "default": 20 } }, "additionalProperties": false } } } },
+        "responses": {
+          "200": { "description": "处理结果", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/GenericListEnvelope" } } } },
+          "403": { "$ref": "#/components/responses/Forbidden" }
+        }
+      }
+    },
+    "/admin/outbox/{outboxId}/retry": {
+      "post": {
+        "operationId": "retryDemoOutbox",
+        "tags": ["DemoAdmin"],
+        "summary": "管理员请求有限重试",
+        "parameters": [{ "$ref": "#/components/parameters/OutboxId" }, { "$ref": "#/components/parameters/IdempotencyKey" }],
+        "responses": {
+          "200": { "description": "重试结果", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MessageRetryEnvelope" } } } },
+          "403": { "$ref": "#/components/responses/Forbidden" }
+        }
+      }
+    },
+    "/admin/prescriptions/{prescriptionId}/state": {
+      "post": {
+        "operationId": "simulatePrescriptionState",
+        "tags": ["DemoAdmin"],
+        "summary": "模拟撤方、停药或处方变化",
+        "parameters": [{ "name": "prescriptionId", "in": "path", "required": true, "schema": { "type": "string" } }, { "$ref": "#/components/parameters/IdempotencyKey" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PrescriptionStateRequest" } } } },
+        "responses": {
+          "200": { "description": "模拟状态结果", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/GenericDataEnvelope" } } } },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "409": { "$ref": "#/components/responses/Conflict" }
+        }
+      }
+    },
+    "/admin/authorizations/{authorizationId}/revoke": {
+      "post": {
+        "operationId": "simulateAuthorizationRevocation",
+        "tags": ["DemoAdmin"],
+        "summary": "模拟即时撤回亲情授权",
+        "parameters": [{ "name": "authorizationId", "in": "path", "required": true, "schema": { "type": "string" } }, { "$ref": "#/components/parameters/IdempotencyKey" }],
+        "responses": {
+          "200": { "description": "撤权、归档、取消消息及清缓存指令", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/GenericDataEnvelope" } } } },
+          "403": { "$ref": "#/components/responses/Forbidden" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "demoActor": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Demo-Actor-Id",
+        "description": "仅限本地演示。生产必须由可信网关/统一身份 Provider 注入服务端身份上下文。"
+      }
+    },
+    "parameters": {
+      "SubjectId": { "name": "subjectId", "in": "path", "required": true, "schema": { "type": "string", "maxLength": 64 }, "description": "资源定位符，不授予权限" },
+      "ItemId": { "name": "itemId", "in": "path", "required": true, "schema": { "type": "string", "maxLength": 64 } },
+      "ReminderId": { "name": "reminderId", "in": "path", "required": true, "schema": { "type": "string", "maxLength": 64 } },
+      "InstanceId": { "name": "instanceId", "in": "path", "required": true, "schema": { "type": "string", "maxLength": 80 } },
+      "OutboxId": { "name": "outboxId", "in": "path", "required": true, "schema": { "type": "string", "maxLength": 80 } },
+      "IdempotencyKey": { "name": "Idempotency-Key", "in": "header", "required": true, "schema": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{8,100}$" }, "description": "同一操作者下同键同请求重放；同键不同请求返回 409" }
+    },
+    "headers": {
+      "IdempotentReplay": { "description": "是否返回已保存的幂等结果", "schema": { "type": "string", "enum": ["true", "false"] } }
+    },
+    "responses": {
+      "BadRequest": { "description": "输入不符合合同", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } } } },
+      "Unauthorized": { "description": "演示身份无效", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } } } },
+      "Forbidden": { "description": "本人/亲情授权/scope 校验失败", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } } } },
+      "NotFound": { "description": "资源不存在或当前操作者不可见", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } } } },
+      "Conflict": { "description": "状态机、版本、幂等或医疗安全冲突", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } } } },
+      "UpstreamError": { "description": "第三方说明书上游失败；不得返回猜测内容", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } } } },
+      "InternalError": { "description": "已脱敏的服务错误", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } } } }
+    },
+    "schemas": {
+      "Health": {
+        "type": "object",
+        "required": ["status", "database", "timezone", "now"],
+        "properties": { "status": { "const": "ok" }, "database": { "const": "mysql" }, "timezone": { "type": "string" }, "now": { "type": "string", "format": "date-time" } },
+        "additionalProperties": false
+      },
+      "ErrorEnvelope": {
+        "type": "object",
+        "required": ["error"],
+        "properties": { "error": { "type": "object", "required": ["code", "message", "requestId"], "properties": { "code": { "type": "string" }, "message": { "type": "string" }, "requestId": { "type": "string" }, "details": {} }, "additionalProperties": false } },
+        "additionalProperties": false
+      },
+      "ServicePerson": {
+        "type": "object",
+        "required": ["id", "name", "relation", "permission", "permissions", "subtitle"],
+        "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "relation": { "type": "string" }, "initials": { "type": "string" }, "permission": { "type": "string", "enum": ["active", "expired", "revoked"] }, "permissions": { "type": "array", "items": { "type": "string", "enum": ["view", "manage-reminders", "record", "receive-messages"] } }, "subtitle": { "type": "string" } },
+        "additionalProperties": true
+      },
+      "ServicePeopleEnvelope": { "type": "object", "required": ["data"], "properties": { "data": { "type": "array", "items": { "$ref": "#/components/schemas/ServicePerson" } } } },
+      "AccessVerificationEnvelope": { "type": "object", "required": ["data"], "properties": { "data": { "type": "object", "required": ["ok", "result", "permissions"], "properties": { "ok": { "const": true }, "result": { "const": "mock-face-verified" }, "permissions": { "type": "array", "items": { "type": "string" } } } } } },
+      "ReminderSummary": {
+        "type": "object",
+        "required": ["enabled", "state", "times", "version"],
+        "properties": { "id": { "type": ["string", "null"] }, "enabled": { "type": "boolean" }, "state": { "type": "string" }, "times": { "type": "array", "items": { "type": "string", "pattern": "^([01]\\d|2[0-3]):(00|30)$" } }, "start": { "type": "string" }, "end": { "type": "string" }, "stopReason": { "type": ["string", "null"] }, "stoppedAt": { "type": ["string", "null"] }, "version": { "type": "integer" } },
+        "additionalProperties": true
+      },
+      "Medication": {
+        "type": "object",
+        "required": ["id", "prescriptionId", "name", "rawOrder", "hospital", "prescriptionAt", "updatedAt", "status", "statusLabel", "reminder"],
+        "properties": {
+          "id": { "type": "string" }, "prescriptionId": { "type": "string" }, "name": { "type": "string" }, "shortName": { "type": "string" }, "category": { "type": "string" }, "spec": { "type": "string" }, "dose": { "type": "string" }, "frequency": { "type": "string" }, "route": { "type": "string" }, "course": { "type": "string" }, "rawOrder": { "type": "string" }, "hospital": { "type": "string" }, "department": { "type": "string" }, "prescriptionAt": { "type": "string" }, "businessAt": { "type": "string" }, "updatedAt": { "type": "string" }, "status": { "type": "string", "enum": ["active", "missing", "as-needed", "withdrawn", "stopped", "changed"] }, "statusLabel": { "type": "string" }, "dispensed": { "type": "boolean" }, "completeness": { "type": "string" }, "highRisk": { "type": "boolean" }, "sourceVersion": { "type": "string" }, "reminder": { "$ref": "#/components/schemas/ReminderSummary" }, "manualId": { "type": ["string", "null"] }, "safety": { "type": ["string", "null"] }
+        },
+        "additionalProperties": true
+      },
+      "MedicationListEnvelope": { "type": "object", "required": ["data"], "properties": { "data": { "type": "array", "items": { "$ref": "#/components/schemas/Medication" } } } },
+      "MedicationEnvelope": { "type": "object", "required": ["data"], "properties": { "data": { "$ref": "#/components/schemas/Medication" } } },
+      "ScheduleInput": { "type": "object", "required": ["time"], "properties": { "time": { "type": "string", "pattern": "^([01]\\d|2[0-3]):(00|30)$" }, "doseAmount": { "type": "number", "exclusiveMinimum": 0, "maximum": 100000 } }, "additionalProperties": false },
+      "HospitalPlanRequest": { "type": "object", "required": ["start", "end", "schedules"], "properties": { "start": { "type": "string", "format": "date" }, "end": { "type": "string", "format": "date" }, "schedules": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "$ref": "#/components/schemas/ScheduleInput" } }, "highRiskConfirmed": { "type": "boolean" }, "version": { "type": "integer", "minimum": 1 } }, "additionalProperties": false },
+      "PlanStatusRequest": { "type": "object", "required": ["state", "version"], "properties": { "state": { "type": "string", "enum": ["active", "paused", "stopped"] }, "version": { "type": "integer", "minimum": 1 } }, "additionalProperties": false },
+      "Plan": { "type": "object", "required": ["id", "state", "version"], "properties": { "id": { "type": "string" }, "state": { "type": "string", "enum": ["active", "paused", "stopped", "reconfirmation-required", "archived"] }, "version": { "type": "integer" }, "startDate": { "type": "string" }, "endDate": { "type": "string" } }, "additionalProperties": true },
+      "PlanEnvelope": { "type": "object", "required": ["data"], "properties": { "data": { "$ref": "#/components/schemas/Plan" } } },
+      "PersonalReminderBase": { "type": "object", "required": ["drugName", "doseAmount", "doseUnit", "doseMode", "sourceConfirmed", "start", "end", "schedules"], "properties": { "drugName": { "type": "string", "minLength": 1, "maxLength": 80 }, "doseAmount": { "type": "number", "exclusiveMinimum": 0, "maximum": 100000 }, "doseUnit": { "type": "string", "enum": ["片", "粒", "毫克（mg）", "毫升（ml）", "滴", "包", "单位（U）", "克（g）"] }, "doseMode": { "type": "string", "enum": ["same", "different"] }, "instructions": { "type": "string", "maxLength": 500 }, "sourceConfirmed": { "const": true }, "start": { "type": "string", "format": "date" }, "end": { "type": "string", "format": "date" }, "schedules": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "$ref": "#/components/schemas/ScheduleInput" } } }, "additionalProperties": true },
+      "PersonalReminderCreateRequest": { "$ref": "#/components/schemas/PersonalReminderBase" },
+      "PersonalReminderUpdateRequest": { "allOf": [{ "$ref": "#/components/schemas/PersonalReminderBase" }, { "type": "object", "required": ["version"], "properties": { "version": { "type": "integer", "minimum": 1 } } }] },
+      "VersionRequest": { "type": "object", "required": ["version"], "properties": { "version": { "type": "integer", "minimum": 1 } }, "additionalProperties": false },
+      "PersonalStatusRequest": { "type": "object", "required": ["status", "version"], "properties": { "status": { "type": "string", "enum": ["active", "paused"] }, "version": { "type": "integer", "minimum": 1 } }, "additionalProperties": false },
+      "PersonalReminder": { "type": "object", "required": ["id", "drugName", "sourceType", "sourceLabel", "createdBy", "version"], "properties": { "id": { "type": "string" }, "drugName": { "type": "string" }, "doseAmount": { "type": "string" }, "doseUnit": { "type": "string" }, "doseMode": { "type": "string" }, "schedules": { "type": "array", "items": { "$ref": "#/components/schemas/ScheduleInput" } }, "times": { "type": "array", "items": { "type": "string" } }, "status": { "type": "string" }, "sourceType": { "const": "user-statement" }, "sourceLabel": { "const": "用户自述" }, "createdBy": { "type": "string" }, "version": { "type": "integer" } }, "additionalProperties": true },
+      "PersonalReminderListEnvelope": { "type": "object", "required": ["data"], "properties": { "data": { "type": "array", "items": { "$ref": "#/components/schemas/PersonalReminder" } } } },
+      "PersonalReminderMutationEnvelope": { "type": "object", "required": ["data"], "properties": { "data": { "type": "object", "required": ["id", "status"], "properties": { "id": { "type": "string" }, "planId": { "type": "string" }, "status": { "type": "string" }, "version": { "type": "integer" }, "sourceLabel": { "type": "string" } }, "additionalProperties": true } } },
+      "TodayTask": { "type": "object", "required": ["instanceId", "planId", "time", "state", "medication", "personal"], "properties": { "key": { "type": "string" }, "instanceId": { "type": "string" }, "medicationId": { "type": "string" }, "planId": { "type": "string" }, "medication": { "type": "object", "required": ["id", "name", "shortName", "personal"], "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "shortName": { "type": "string" }, "personal": { "type": "boolean" } } }, "time": { "type": "string" }, "period": { "type": "string" }, "detail": { "type": "string" }, "state": { "type": "string", "enum": ["upcoming", "due", "done", "done-by-family", "skipped", "snoozed", "unrecorded", "paused"] }, "personal": { "type": "boolean" }, "highRisk": { "type": "boolean" } }, "additionalProperties": true },
+      "TodayEnvelope": { "type": "object", "required": ["data"], "properties": { "data": { "type": "array", "items": { "$ref": "#/components/schemas/TodayTask" } } } },
+      "RecordsEnvelope": { "type": "object", "required": ["data"], "properties": { "data": { "type": "object", "required": ["days", "planned", "recorded", "rows"], "properties": { "days": { "type": "integer", "enum": [7, 30] }, "planned": { "type": "integer" }, "recorded": { "type": "integer" }, "rows": { "type": "array", "items": { "type": "object" } } } } } },
+      "ReminderActionRequest": { "type": "object", "required": ["action"], "properties": { "action": { "type": "string", "enum": ["taken", "snoozed", "skipped", "paused"] }, "delayMinutes": { "type": "integer", "enum": [10, 20, 30, 60, 120] }, "reason": { "type": "string", "maxLength": 240 }, "pauseUntil": { "type": "string", "format": "date-time" } }, "additionalProperties": false },
+      "ReminderActionEnvelope": { "type": "object", "required": ["data"], "properties": { "data": { "type": "object", "required": ["actionType", "resultState", "factNotice", "idempotentReplay"], "properties": { "actionType": { "type": "string" }, "resultState": { "type": "string" }, "actedAt": { "type": "string" }, "nextDueAt": { "type": ["string", "null"] }, "operator": { "type": "string" }, "factNotice": { "const": "仅记录用户操作，不能证明药物实际服下" }, "idempotentReplay": { "type": "boolean" } }, "additionalProperties": true } } },
+      "Message": { "type": "object", "required": ["id", "state", "attemptCount", "maxAttempts"], "properties": { "id": { "type": "string" }, "instanceId": { "type": ["string", "null"] }, "channel": { "const": "mock-wechat" }, "messageType": { "type": "string" }, "state": { "type": "string", "enum": ["pending", "processing", "retry-scheduled", "sent", "failed", "cancelled"] }, "attemptCount": { "type": "integer" }, "maxAttempts": { "type": "integer" }, "lastErrorCode": { "type": ["string", "null"] } }, "additionalProperties": true },
+      "MessageListEnvelope": { "type": "object", "required": ["data"], "properties": { "data": { "type": "array", "items": { "$ref": "#/components/schemas/Message" } } } },
+      "MessageRetryEnvelope": { "type": "object", "required": ["data"], "properties": { "data": { "type": "object", "required": ["id", "state", "retryAccepted"], "properties": { "id": { "type": "string" }, "state": { "type": "string" }, "retryAccepted": { "type": "boolean" }, "reason": { "type": "string" } }, "additionalProperties": true } } },
+      "DrugReference": { "type": "object", "required": ["id", "upstreamId", "name", "spec", "manufacturer", "approval", "sourceKind", "source", "version", "sections", "guide", "pdfAvailable"], "properties": { "id": { "type": "string" }, "upstreamId": { "type": "string" }, "name": { "type": "string" }, "spec": { "type": "string" }, "manufacturer": { "type": "string" }, "approval": { "type": "string" }, "dosageForm": { "type": "string" }, "sourceKind": { "const": "third-party-structured-api" }, "source": { "type": "string" }, "version": { "const": "供应商未提供说明书版本" }, "presentationStatus": { "const": "third-party-structured-unverified" }, "pdfAvailable": { "type": "boolean" }, "pdfHref": { "type": ["string", "null"] }, "sections": { "type": "object", "required": ["functionalIndications", "dosage", "storage"], "properties": { "functionalIndications": { "type": "string" }, "dosage": { "type": "string" }, "storage": { "type": "string" } } }, "guide": { "type": "object" }, "warnings": { "type": "array", "items": { "type": "string" } } }, "additionalProperties": true },
+      "DrugSearchResponse": { "type": "object", "required": ["query", "total", "page", "maxResult", "items", "cached"], "properties": { "query": { "type": "string" }, "total": { "type": "integer" }, "page": { "type": "integer" }, "maxResult": { "type": "integer" }, "feeCount": { "type": "integer" }, "items": { "type": "array", "items": { "$ref": "#/components/schemas/DrugReference" } }, "cached": { "type": "boolean" } }, "additionalProperties": false },
+      "DrugDetailResponse": { "type": "object", "required": ["item", "cached"], "properties": { "item": { "$ref": "#/components/schemas/DrugReference" }, "cached": { "type": "boolean" } }, "additionalProperties": false },
+      "AuditEntry": { "type": "object", "required": ["eventType", "resourceType", "outcome", "occurredAt"], "properties": { "id": { "type": "integer" }, "requestId": { "type": ["string", "null"] }, "actorUserId": { "type": ["string", "null"] }, "subjectId": { "type": ["string", "null"] }, "eventType": { "type": "string" }, "resourceType": { "type": "string" }, "resourceIdHash": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" }, "outcome": { "type": "string", "enum": ["success", "denied", "failure"] }, "reasonCode": { "type": ["string", "null"] }, "metadata": { "type": ["object", "null"] }, "occurredAt": { "type": "string" } }, "additionalProperties": true },
+      "AuditListEnvelope": { "type": "object", "required": ["data"], "properties": { "data": { "type": "array", "items": { "$ref": "#/components/schemas/AuditEntry" } } } },
+      "AdminOverviewEnvelope": { "type": "object", "required": ["data"], "properties": { "data": { "type": "object", "required": ["simulation", "simulationLabel", "prescriptionSync", "reminderJobs", "messages", "exceptions", "migrations"], "properties": { "simulation": { "const": true }, "simulationLabel": { "type": "string" }, "prescriptionSync": { "type": "object" }, "reminderJobs": { "type": "object" }, "messages": { "type": "object" }, "exceptions": { "type": "array", "items": { "type": "object" } }, "migrations": { "type": "array", "items": { "type": "object", "required": ["filename", "checksum", "appliedAt"], "properties": { "filename": { "type": "string" }, "checksum": { "type": "string", "pattern": "^[a-f0-9]{64}$" }, "appliedAt": { "type": "string" } } } } } } } },
+      "PrescriptionStateRequest": { "type": "object", "required": ["status", "sourceVersion"], "properties": { "status": { "type": "string", "enum": ["withdrawn", "stopped", "changed"] }, "sourceVersion": { "type": "string", "minLength": 1, "maxLength": 64 }, "reason": { "type": "string", "maxLength": 240 } }, "additionalProperties": false },
+      "GenericDataEnvelope": { "type": "object", "required": ["data"], "properties": { "data": {} } },
+      "GenericListEnvelope": { "type": "object", "required": ["data"], "properties": { "data": { "type": "array", "items": {} } } }
+    }
+  }
+}

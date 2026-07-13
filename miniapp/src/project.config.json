@@ -1,0 +1,14 @@
+{
+  "description": "健康九江用药助手 web-view 本地演示入口",
+  "packOptions": { "ignore": [] },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": true
+  },
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "健康九江用药助手",
+  "condition": {}
+}

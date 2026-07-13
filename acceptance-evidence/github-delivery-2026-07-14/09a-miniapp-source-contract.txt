@@ -1,0 +1,5 @@
+
+> jkjj-medication-assistant-miniapp@1.0.0 test
+> node scripts/verify-source-contract.cjs
+
+[verify-source-contract] native web-view shell and validated resident application contract verified

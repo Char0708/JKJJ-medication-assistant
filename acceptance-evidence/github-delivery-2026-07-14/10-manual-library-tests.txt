@@ -1,0 +1,21 @@
+
+> jkjj-medication-manual-library@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ 结构化说明书合同通过 Schema 和业务规则 (85.2728ms)
+✔ 疫苗或院内药品必须从自备药查询隐藏 (40.638ms)
+✔ 处方药不能无警示进入自备药查询 (37.9063ms)
+✔ 低置信度章节不能作为结构化摘要展示 (50.5072ms)
+✔ PDF 文件头、大小和 SHA-256 可以重算核验 (9.5341ms)
+✔ ShowAPI 十药语料通过 Schema、业务规则和原始响应校验 (80.2952ms)
+✔ 代表记录不得成为运行时自动选择 (32.3946ms)
+✔ 疫苗或注射剂不能进入一期十药语料 (19.2643ms)
+✔ 药品参考信息不能生成固定提醒 (24.0384ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 449.6057

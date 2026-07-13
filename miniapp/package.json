@@ -1,0 +1,11 @@
+{
+  "name": "jkjj-medication-assistant-miniapp",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:mp-weixin": "node scripts/build-native-shell.cjs && node scripts/verify-mp-output.cjs",
+    "test": "node scripts/verify-source-contract.cjs",
+    "audit:runtime": "npm audit --omit=dev --audit-level=high",
+    "audit:toolchain": "npm audit --audit-level=high"
+  }
+}

@@ -1,0 +1,5 @@
+
+> jkjj-medication-assistant-miniapp@1.0.0 audit:runtime
+> npm audit --omit=dev --audit-level=high
+
+found 0 vulnerabilities

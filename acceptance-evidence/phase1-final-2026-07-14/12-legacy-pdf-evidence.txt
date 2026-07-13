@@ -1,0 +1,6 @@
+
+> jkjj-medication-manual-library@0.1.0 validate:legacy-pdf
+> node scripts/validate-import.mjs
+
+PASS samples\import\gyzz-h13020726-amoxicillin-capsules.json
+校验完成：1 通过，0 失败。

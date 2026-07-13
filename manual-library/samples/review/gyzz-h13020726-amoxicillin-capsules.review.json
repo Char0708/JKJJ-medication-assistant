@@ -1,0 +1,111 @@
+{
+  "manualId": "gyzz-h13020726-amoxicillin-capsules",
+  "originalFile": "samples/original/gyzz-h13020726-amoxicillin-capsules.pdf",
+  "product": {
+    "drugName": "阿莫西林胶囊",
+    "genericName": "阿莫西林胶囊",
+    "brandName": null,
+    "approvalNumber": "国药准字H13020726",
+    "dosageForm": "胶囊剂",
+    "specification": "0.25g（按C16H19N3O5S计0.25g）",
+    "marketingAuthorizationHolder": null,
+    "manufacturer": "华北制药股份有限公司"
+  },
+  "source": {
+    "authority": "CDE",
+    "pageUrl": "https://www.cde.org.cn/hymlj/detailPage/5c6cc57c06517162803a6f67ddcb956c",
+    "pdfUrl": null,
+    "sourceRecordId": "5c6cc57c06517162803a6f67ddcb956c",
+    "retrievedAt": "2026-07-12T18:35:37+08:00",
+    "downloadFileName": "国药准字H13020726_阿莫西林胶囊.pdf",
+    "accessMethod": "user-provided-official-download",
+    "usageScope": "internal-pilot-only",
+    "licenseStatus": "pending"
+  },
+  "version": {
+    "manualVersionPrefix": "gyzzh13020726-20260712",
+    "versionLabel": "CDE 获取于 2026-07-12；PDF 元数据修改时间 2025-01-31；正文未填写核准日期和修改日期",
+    "officialApprovedAt": null,
+    "officialRevisedAt": [],
+    "effectiveAt": null,
+    "supersedesVersionId": null,
+    "isCurrentAtRetrieval": null
+  },
+  "presentationStatus": "structured",
+  "identityMatch": "matched-with-source-metadata",
+  "overallConfidence": 0.9,
+  "processingIssues": [
+    "PDF 的核准日期、修改日期、执行标准和批准文号标题下均未填写内容。",
+    "PDF 元数据 ModDate 为 2025-01-31T14:08:41+08:00；该值仅用于文件追溯，不等同于官方说明书修改日期。",
+    "批准文号来自用户提供的 CDE 官方下载文件名和对应 CDE 详情页记录；PDF 内药名、规格和生产企业已核对一致。",
+    "CDE 详情页在当前自动化浏览器中无法独立打开，来源页可见字段待后续正常浏览器复验。"
+  ],
+  "verifiedSections": [
+    "genericName",
+    "ingredients",
+    "description",
+    "functionalIndications",
+    "specification",
+    "dosage",
+    "adverseReactions",
+    "contraindications",
+    "precautions",
+    "pregnancyLactation",
+    "pediatric",
+    "geriatric",
+    "interactions",
+    "overdose",
+    "pharmacologyToxicology",
+    "pharmacokinetics",
+    "storage",
+    "packaging",
+    "shelfLife",
+    "manufacturer"
+  ],
+  "rejectedSections": [],
+  "eligibility": {
+    "vaccine": false,
+    "injectable": false,
+    "hospitalAdministrationOnly": false,
+    "prescriptionOnly": true,
+    "selfMedicationSearch": "allowed-with-warning",
+    "fixedReminder": "eligible-with-complete-order",
+    "reasons": [
+      "口服胶囊剂，非疫苗、非注射剂、非仅限医院操作药品。",
+      "抗菌药属于处方药，自备药查询必须提示不得据说明书自行选药。",
+      "只有医院结构化医嘱完整并经用户确认后才可设置固定提醒。"
+    ]
+  },
+  "review": {
+    "status": "completed",
+    "result": "approved",
+    "reviewedAt": "2026-07-12T18:48:22+08:00",
+    "reviewerRole": "项目说明书样本人工核对",
+    "identityFieldsVerified": true,
+    "pdfOpened": true,
+    "pageCountVerified": true,
+    "sectionChecks": [
+      { "section": "genericName", "page": 1, "result": "matched", "note": "通用名称为阿莫西林胶囊。" },
+      { "section": "functionalIndications", "page": 1, "result": "matched", "note": "适应症标题、首段和末项与渲染页一致。" },
+      { "section": "specification", "page": 1, "result": "matched", "note": "规格为0.25g，并含按分子式计的说明。" },
+      { "section": "dosage", "page": 2, "result": "matched", "note": "用法用量跨第1至2页，首段及剂量表已核对。" },
+      { "section": "adverseReactions", "page": 3, "result": "matched", "note": "不良反应表格及章节边界已核对。" },
+      { "section": "contraindications", "page": 3, "result": "matched", "note": "禁忌跨第3至4页。" },
+      { "section": "precautions", "page": 4, "result": "matched", "note": "注意事项跨第4至5页。" },
+      { "section": "pregnancyLactation", "page": 5, "result": "matched", "note": "孕妇及哺乳期妇女用药跨第5至6页。" },
+      { "section": "interactions", "page": 6, "result": "matched", "note": "药物相互作用标题和主要小节已核对。" },
+      { "section": "pharmacologyToxicology", "page": 6, "result": "matched", "note": "药理毒理跨第6至7页。" },
+      { "section": "pharmacokinetics", "page": 7, "result": "matched", "note": "药代动力学跨第7至8页。" },
+      { "section": "storage", "page": 8, "result": "matched", "note": "贮藏为不超过25℃。" },
+      { "section": "packaging", "page": 8, "result": "matched", "note": "包装规格列表与渲染页一致。" },
+      { "section": "shelfLife", "page": 8, "result": "matched", "note": "有效期为18个月。" },
+      { "section": "approvalNumber", "page": 8, "result": "not-present", "note": "PDF 有标题但未填写批准文号；由 CDE 来源元数据提供。" },
+      { "section": "manufacturer", "page": 8, "result": "matched", "note": "企业名称为华北制药股份有限公司。" }
+    ],
+    "notes": [
+      "8页均已渲染为PNG并检查，无缺页、黑块、裁切或不可读文字。",
+      "PDF 为原生文本型；正文中的章节交叉引用已避免误判为新章节。",
+      "批准文号来源证据不是 PDF 正文，页面展示时应保留来源说明。"
+    ]
+  }
+}

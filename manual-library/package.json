@@ -1,0 +1,18 @@
+{
+  "name": "jkjj-medication-manual-library",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capture:showapi": "node scripts/capture-showapi-pilot.mjs",
+    "validate": "node scripts/validate-showapi-pilot.mjs",
+    "validate:legacy-pdf": "node scripts/validate-import.mjs --skip-files",
+    "validate:legacy-pdf:source": "node scripts/validate-import.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "pdfjs-dist": "^5.4.296"
+  }
+}

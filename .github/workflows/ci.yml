@@ -1,0 +1,102 @@
+name: phase1-contract
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase1-contract-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: jkjj_medication_assistant
+          MYSQL_USER: jkjj_medication
+          MYSQL_PASSWORD: ci-only-password
+          MYSQL_ROOT_PASSWORD: ci-only-root-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -uroot -pci-only-root-password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      NODE_ENV: test
+      PORT: 3000
+      APP_TIMEZONE: Asia/Shanghai
+      DEMO_ACTOR_ID: user-self
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_NAME: jkjj_medication_assistant
+      DB_USER: jkjj_medication
+      DB_PASSWORD: ci-only-password
+      DB_ADMIN_PASSWORD: ci-only-root-password
+      DB_CONNECTION_LIMIT: 10
+      OUTBOX_POLL_MS: 5000
+      OUTBOX_MAX_ATTEMPTS: 3
+      OUTBOX_RETRY_BASE_SECONDS: 2
+      REMINDER_GENERATION_DAYS: 35
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            manual-library/package-lock.json
+            miniapp/package-lock.json
+            prototype/package-lock.json
+
+      - name: Verify resident application
+        working-directory: prototype
+        run: |
+          npm ci
+          npm test
+          npm run build
+          npm audit --audit-level=high
+
+      - name: Verify WeChat mini-program shell
+        working-directory: miniapp
+        run: |
+          npm ci
+          npm test
+          npm run build:mp-weixin
+          npm run audit:toolchain
+
+      - name: Verify drug manual sample library
+        working-directory: manual-library
+        run: |
+          npm ci
+          npm test
+          npm run validate
+          npm run validate:legacy-pdf
+          npm audit --audit-level=high
+
+      - name: Verify backend, MySQL contracts and OpenAPI
+        working-directory: backend
+        run: |
+          npm ci
+          npm test
+          npm run worker:once
+          npm run scan:sensitive-logs
+          npm audit --audit-level=high
+
+      - name: Scan repository for local credentials
+        shell: pwsh
+        run: ./backend/scripts/credential-scan.ps1

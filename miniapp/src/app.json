@@ -1,0 +1,8 @@
+{
+  "pages": ["pages/web/index"],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTitleText": "用药助手",
+    "backgroundColor": "#ffffff"
+  }
+}

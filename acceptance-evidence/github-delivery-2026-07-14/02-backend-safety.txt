@@ -1,0 +1,16 @@
+
+> jkjj-medication-assistant-backend@0.1.0 test:safety
+> node --test test/safety-rules.test.js test/security-logging.test.js
+
+✔ dynamic-dose and hospital-only orders cannot produce fixed schedules (1.4562ms)
+✔ undispensed or changed hospital facts cannot activate reminders (0.2047ms)
+✔ server log sanitizer removes credentials, phones and identity numbers (1.27ms)
+✔ server log sanitizer limits untrusted error text length (0.1613ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 98.5431

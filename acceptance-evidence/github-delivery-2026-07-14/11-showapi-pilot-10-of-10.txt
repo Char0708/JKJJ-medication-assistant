@@ -1,0 +1,5 @@
+
+> jkjj-medication-manual-library@0.1.0 validate
+> node scripts/validate-showapi-pilot.mjs
+
+PASS api-samples/pilot-registry.json (10/10 samples)
